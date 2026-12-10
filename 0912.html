@@ -3,19 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Báo Cáo Bán Hàng & CSKH RPB — 09/12/2026</title>
+  <title>Báo Cáo Bán Hàng & CSKH RPB theo Khu Vực — 09/12/2026</title>
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <style>
     .rpb-banner {
       background: linear-gradient(120deg, #2D150B 0%, #5B2914 52%, #B84A18 82%, #DE5F1E 100%);
     }
-    .rpb-accent { color: #D9581A; }
-    .rpb-brown { color: #7D3312; }
     .rpb-badge-ord { background: rgba(217, 88, 26, 0.14); color: #C24912; border: 1px solid rgba(217, 88, 26, 0.3); }
     .rpb-badge-pending { background: rgba(180, 83, 9, 0.14); color: #B45309; border: 1px solid rgba(180, 83, 9, 0.3); }
     .rpb-badge-debt { background: rgba(46, 111, 64, 0.14); color: #1F6B38; border: 1px solid rgba(46, 111, 64, 0.3); }
     .rpb-badge-risk { background: rgba(184, 51, 42, 0.14); color: #B8332A; border: 1px solid rgba(184, 51, 42, 0.3); }
     .rpb-badge-info { background: rgba(91, 41, 20, 0.12); color: #6E3820; border: 1px solid rgba(91, 41, 20, 0.24); }
+    .reg-nam { background: rgba(217, 88, 26, 0.14); color: #B84A18; border: 1px solid rgba(217, 88, 26, 0.32); }
+    .reg-tay { background: rgba(46, 111, 64, 0.14); color: #1F6B38; border: 1px solid rgba(46, 111, 64, 0.32); }
+    .reg-bac { background: rgba(30, 64, 175, 0.12); color: #1E40AF; border: 1px solid rgba(30, 64, 175, 0.28); }
+    .reg-trung { background: rgba(146, 64, 14, 0.14); color: #92400E; border: 1px solid rgba(146, 64, 14, 0.3); }
+    .reg-other { background: rgba(100, 116, 139, 0.14); color: #475569; border: 1px solid rgba(100, 116, 139, 0.3); }
     .chart-tooltip {
       position: fixed;
       pointer-events: none;
@@ -30,12 +33,20 @@
       border: 1px solid #DE5F1E;
       opacity: 0;
       transition: opacity 0.12s ease;
-      max-width: 280px;
+      max-width: 290px;
     }
     .tab-btn.active {
       background: #D9581A;
       color: #FFFFFF;
       border-color: #D9581A;
+    }
+    .reg-btn.active {
+      background: #5B2914;
+      color: #FFFFFF;
+      border-color: #5B2914;
+    }
+    .reg-card.selected {
+      box-shadow: 0 0 0 2px #D9581A;
     }
     svg text { user-select: none; }
   </style>
@@ -62,9 +73,9 @@
           </svg>
         </div>
         <div class="min-w-0">
-          <div class="text-xs font-semibold uppercase tracking-wider text-[#FFE1C7]">Kênh 1 • Zalo Đại Lý (0912102105) • MCP Chỉ Đọc</div>
-          <h1 class="text-lg sm:text-xl font-extrabold tracking-tight leading-snug">BÁO CÁO CHI TIẾT BÁN HÀNG &amp; CSKH B2B</h1>
-          <p class="text-xs text-[#FBE4D2] mt-0.5">Nguồn: <code class="bg-black/20 px-1.5 py-0.5 rounded">pancake-zalo-daily</code> • Đối chiếu trực tiếp toàn bộ ảnh PO, UNC &amp; sổ công nợ</p>
+          <div class="text-xs font-semibold uppercase tracking-wider text-[#FFE1C7]">Kênh 1 • Zalo Đại Lý (0912102105) • Tách 4 Khu Vực</div>
+          <h1 class="text-lg sm:text-xl font-extrabold tracking-tight leading-snug">BÁO CÁO CHI TIẾT BÁN HÀNG &amp; CSKH B2B THEO KHU VỰC</h1>
+          <p class="text-xs text-[#FBE4D2] mt-0.5">Nhận diện tự động theo ký hiệu tên nhóm: <code class="bg-black/20 px-1 rounded">M. Bắc</code> • <code class="bg-black/20 px-1 rounded">M. Trung</code> • <code class="bg-black/20 px-1 rounded">M. Nam</code> • <code class="bg-black/20 px-1 rounded">M. Tây</code></p>
         </div>
       </div>
       <div class="bg-white/15 border border-white/25 rounded-xl px-4 py-2.5 text-left md:text-right shrink-0">
@@ -77,28 +88,116 @@
     <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
       <div class="bg-[var(--card)] border border-[var(--border)] border-t-4 border-t-[#D9581A] rounded-xl p-3.5 shadow-sm">
         <div class="text-xs font-bold uppercase tracking-wide text-[var(--muted-foreground)]">Đại lý tương tác</div>
-        <div class="text-2xl font-extrabold mt-1 text-[var(--foreground)]">31 nhóm</div>
-        <div class="text-xs text-[var(--muted-foreground)] mt-1 leading-relaxed">339 tin nhắn (287 KH / 52 Page)<br/>+2 nhóm mới (LUXVIE, 179.ĐN)</div>
+        <div class="text-2xl font-extrabold mt-1">31 nhóm</div>
+        <div class="text-xs text-[var(--muted-foreground)] mt-1 leading-relaxed">339 tin (287 KH / 52 Page)<br/>28 nhóm có KV • 3 chưa gắn KV</div>
       </div>
       <div class="bg-[var(--card)] border border-[var(--border)] border-t-4 border-t-[#B84A18] rounded-xl p-3.5 shadow-sm">
         <div class="text-xs font-bold uppercase tracking-wide text-[var(--muted-foreground)]">Đơn chốt / Xuất PO</div>
         <div class="text-2xl font-extrabold mt-1 text-[#D9581A]">11 đơn</div>
-        <div class="text-xs text-[var(--muted-foreground)] mt-1 leading-relaxed">9 PO có giá (8 đại lý) + 2 đơn<br/>chờ lên PO (Duy Phúc 19c, Như 3c)</div>
+        <div class="text-xs text-[var(--muted-foreground)] mt-1 leading-relaxed">9 PO M.Nam (có giá) + 1 M.Tây<br/>+ 1 Chưa gắn KV (chờ PO giá)</div>
       </div>
       <div class="bg-[var(--card)] border border-[var(--border)] border-t-4 border-t-[#5B2914] rounded-xl p-3.5 shadow-sm">
         <div class="text-xs font-bold uppercase tracking-wide text-[var(--muted-foreground)]">Tổng giá trị PO (VAT)</div>
         <div class="text-2xl font-extrabold mt-1 text-[#B84A18]">408,78 tr</div>
-        <div class="text-xs text-[var(--muted-foreground)] mt-1 leading-relaxed">52,94 tr chốt/CN ngay (7 PO)<br/>+ 355,84 tr chờ cọc 2 dự án lớn</div>
+        <div class="text-xs text-[var(--muted-foreground)] mt-1 leading-relaxed">100% từ M.Nam (52,94 tr chốt<br/>+ 355,84 tr chờ cọc 2 dự án)</div>
       </div>
       <div class="bg-[var(--card)] border border-[var(--border)] border-t-4 border-t-[#2E6F40] rounded-xl p-3.5 shadow-sm">
         <div class="text-xs font-bold uppercase tracking-wide text-[var(--muted-foreground)]">Thực thu UNC 09/12</div>
         <div class="text-2xl font-extrabold mt-1 text-[#2E6F40]">20,59 tr</div>
-        <div class="text-xs text-[var(--muted-foreground)] mt-1 leading-relaxed">Duy Phúc 11,06 tr + Thành Viên<br/>9,53 tr (đã loại ảnh cọc 28/11)</div>
+        <div class="text-xs text-[var(--muted-foreground)] mt-1 leading-relaxed">M.Tây 9,53 tr (Thành Viên) +<br/>Chưa KV 11,06 tr (Duy Phúc)</div>
       </div>
       <div class="bg-[var(--card)] border border-[var(--border)] border-t-4 border-t-[#B8332A] rounded-xl p-3.5 shadow-sm">
         <div class="text-xs font-bold uppercase tracking-wide text-[var(--muted-foreground)]">Sự cố cần chỉ đạo</div>
         <div class="text-2xl font-extrabold mt-1 text-[#B8332A]">2 Khẩn</div>
-        <div class="text-xs text-[var(--muted-foreground)] mt-1 leading-relaxed">+ 3 lưu ý (thiếu linh kiện 6 nhóm,<br/>2 ca chưa reply, nợ 67,57 tr)</div>
+        <div class="text-xs text-[var(--muted-foreground)] mt-1 leading-relaxed">+ 3 lưu ý (M.Nam 5 nhóm kẹt LK;<br/>M.Bắc nợ 67,57 tr; 2 chưa reply)</div>
+      </div>
+    </section>
+
+    <!-- REGIONAL BREAKDOWN SECTION -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 shadow-sm space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[var(--card-border)]">
+        <div>
+          <h2 class="text-base font-bold">Tổng Hợp Hiệu Suất Theo 4 Khu Vực (Nhấp vào thẻ để lọc bảng đại lý)</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">Phân loại trực tiếp từ ký hiệu trong tên nhóm Zalo: <strong>M. Bắc</strong> • <strong>M. Trung</strong> • <strong>M. Nam</strong> • <strong>M. Tây</strong></p>
+        </div>
+        <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full rpb-badge-info">31 nhóm = 18 Nam • 4 Tây • 3 Bắc • 3 Trung • 3 Chưa gắn KV</span>
+      </div>
+
+      <div id="regionalCards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+        <!-- Miền Nam -->
+        <button type="button" data-reg="Miền Nam" class="reg-card text-left p-3.5 rounded-xl bg-[var(--content)] border border-[#D9581A]/40 hover:border-[#D9581A] transition space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold px-2 py-0.5 rounded-full reg-nam">Miền Nam</span>
+            <span class="text-xs font-mono text-[var(--muted-foreground)]">M. Nam</span>
+          </div>
+          <div class="text-lg font-extrabold">18 nhóm <span class="text-xs font-normal text-[var(--muted-foreground)]">(58,1%)</span></div>
+          <div class="text-xs space-y-0.5 text-[var(--muted-foreground)]">
+            <div>• Tin nhắn: <strong class="text-[var(--foreground)]">214 tin</strong></div>
+            <div>• PO có giá: <strong class="text-[#B84A18]">9 PO — 408,78 tr</strong></div>
+            <div>• Thực thu UNC: <strong class="text-[var(--foreground)]">0 đ</strong> (chờ cọc 142,34 tr)</div>
+            <div class="text-[#B8332A] font-semibold">• 5 nhóm kẹt LK, Trung Phạm &amp; QT.HOME khẩn</div>
+          </div>
+        </button>
+
+        <!-- Miền Tây -->
+        <button type="button" data-reg="Miền Tây" class="reg-card text-left p-3.5 rounded-xl bg-[var(--content)] border border-[#2E6F40]/40 hover:border-[#2E6F40] transition space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold px-2 py-0.5 rounded-full reg-tay">Miền Tây</span>
+            <span class="text-xs font-mono text-[var(--muted-foreground)]">M. Tây</span>
+          </div>
+          <div class="text-lg font-extrabold">4 nhóm <span class="text-xs font-normal text-[var(--muted-foreground)]">(12,9%)</span></div>
+          <div class="text-xs space-y-0.5 text-[var(--muted-foreground)]">
+            <div>• Tin nhắn: <strong class="text-[var(--foreground)]">47 tin</strong></div>
+            <div>• Đơn chốt: <strong class="text-[#B84A18]">1 đơn</strong> (3 sofa chờ PO giá)</div>
+            <div>• Thực thu UNC: <strong class="text-[#1F6B38]">9,53 tr</strong> (Thành Viên)</div>
+            <div class="text-[#B8332A] font-semibold">• Chưa reply UNC Thành Viên; Đậm Đà chờ kho</div>
+          </div>
+        </button>
+
+        <!-- Miền Bắc -->
+        <button type="button" data-reg="Miền Bắc" class="reg-card text-left p-3.5 rounded-xl bg-[var(--content)] border border-blue-700/35 hover:border-blue-700 transition space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold px-2 py-0.5 rounded-full reg-bac">Miền Bắc</span>
+            <span class="text-xs font-mono text-[var(--muted-foreground)]">M. Bắc</span>
+          </div>
+          <div class="text-lg font-extrabold">3 nhóm <span class="text-xs font-normal text-[var(--muted-foreground)]">(9,7%)</span></div>
+          <div class="text-xs space-y-0.5 text-[var(--muted-foreground)]">
+            <div>• Tin nhắn: <strong class="text-[var(--foreground)]">9 tin</strong></div>
+            <div>• Đơn chốt / PO: <strong class="text-[var(--foreground)]">0 đơn</strong></div>
+            <div>• Công nợ đòi thu: <strong class="text-[#B8332A]">67,57 tr</strong> (Tổng Kho NT)</div>
+            <div class="text-[#B8332A] font-semibold">• Tân Hoài An xin công nợ chưa reply cả ngày</div>
+          </div>
+        </button>
+
+        <!-- Miền Trung -->
+        <button type="button" data-reg="Miền Trung" class="reg-card text-left p-3.5 rounded-xl bg-[var(--content)] border border-amber-700/35 hover:border-amber-700 transition space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold px-2 py-0.5 rounded-full reg-trung">Miền Trung</span>
+            <span class="text-xs font-mono text-[var(--muted-foreground)]">M. Trung</span>
+          </div>
+          <div class="text-lg font-extrabold">3 nhóm <span class="text-xs font-normal text-[var(--muted-foreground)]">(9,7%)</span></div>
+          <div class="text-xs space-y-0.5 text-[var(--muted-foreground)]">
+            <div>• Tin nhắn: <strong class="text-[var(--foreground)]">17 tin</strong></div>
+            <div>• Đơn chốt / PO: <strong class="text-[var(--foreground)]">0 đơn</strong></div>
+            <div>• Thực thu UNC: <strong class="text-[var(--foreground)]">0 đ</strong></div>
+            <div class="text-[#1F6B38] font-semibold">• Ổn định: KSH gửi CNXX/CNCL, Đoàn Gia Phát tư vấn</div>
+          </div>
+        </button>
+
+        <!-- Chưa gắn KV -->
+        <button type="button" data-reg="Chưa gắn KV" class="reg-card text-left p-3.5 rounded-xl bg-[var(--content)] border border-slate-500/35 hover:border-slate-500 transition space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold px-2 py-0.5 rounded-full reg-other">Chưa gắn KV</span>
+            <span class="text-xs font-mono text-[var(--muted-foreground)]">Thiếu M.</span>
+          </div>
+          <div class="text-lg font-extrabold">3 nhóm <span class="text-xs font-normal text-[var(--muted-foreground)]">(9,7%)</span></div>
+          <div class="text-xs space-y-0.5 text-[var(--muted-foreground)]">
+            <div>• Tin nhắn: <strong class="text-[var(--foreground)]">52 tin</strong></div>
+            <div>• Đơn chốt: <strong class="text-[#B84A18]">1 đơn</strong> (Duy Phúc 19 ghế)</div>
+            <div>• Thực thu UNC: <strong class="text-[#1F6B38]">11,06 tr</strong> (Duy Phúc)</div>
+            <div class="text-[var(--muted-foreground)]">• Gồm: Duy Phúc.ĐN, Đặt hàng LUXVIE, Tân Hưng Long</div>
+          </div>
+        </button>
       </div>
     </section>
 
@@ -138,7 +237,7 @@
         <div class="flex items-center justify-between gap-2 pb-2.5 mb-3 border-b border-[var(--card-border)]">
           <div>
             <h2 class="text-sm font-bold">3. Cơ Cấu Giá Trị PO, Thực Thu &amp; Công Nợ (triệu VNĐ)</h2>
-            <p class="text-xs text-[var(--muted-foreground)]">Tách bạch đơn chốt công nợ ngay vs 2 dự án lớn đang chờ cọc</p>
+            <p class="text-xs text-[var(--muted-foreground)]">Gắn rõ đóng góp theo khu vực: M.Nam, M.Tây, M.Bắc &amp; Chưa gắn KV</p>
           </div>
           <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full rpb-badge-debt shrink-0">Xác minh ảnh PO/UNC</span>
         </div>
@@ -162,123 +261,115 @@
     <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 shadow-sm">
       <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-[var(--card-border)]">
         <div>
-          <h2 class="text-base font-bold">Bảng Đối Chiếu Đơn Chốt / PO, Thực Thu UNC &amp; Công Nợ (09/12/2026)</h2>
-          <p class="text-xs text-[var(--muted-foreground)]">Toàn bộ số liệu đã đối chiếu trực tiếp từ ảnh ĐĐH bán, ĐĐH đại lý, PDF Ủy nhiệm chi &amp; Sổ chi tiết công nợ</p>
+          <h2 class="text-base font-bold">Bảng Đối Chiếu Đơn Chốt / PO, Thực Thu UNC &amp; Công Nợ Theo Khu Vực (09/12/2026)</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">Đối chiếu trực tiếp ảnh ĐĐH bán, ĐĐH đại lý, PDF Ủy nhiệm chi &amp; Sổ chi tiết công nợ</p>
         </div>
         <span class="text-xs font-semibold px-3 py-1 rounded-full rpb-badge-ord">9 PO có giá • 2 đơn chờ giá • 2 UNC • 1 đòi nợ</span>
       </div>
 
       <div class="overflow-x-auto">
-        <table class="w-full text-left border-collapse text-xs sm:text-sm min-w-[780px]">
+        <table class="w-full text-left border-collapse text-xs sm:text-sm min-w-[820px]">
           <thead>
             <tr class="bg-[#4A2515] text-[#FFF8F2] text-xs">
-              <th class="py-2.5 px-3 rounded-tl-lg">Phân loại</th>
-              <th class="py-2.5 px-3">Đại lý (NV phụ trách)</th>
+              <th class="py-2.5 px-3 rounded-tl-lg">Khu vực</th>
+              <th class="py-2.5 px-3">Phân loại</th>
+              <th class="py-2.5 px-3">Đại lý (NV)</th>
               <th class="py-2.5 px-3">Mã PO / Nội dung &amp; Chứng từ xác minh</th>
-              <th class="py-2.5 px-3">Giao hàng / Điều khoản</th>
               <th class="py-2.5 px-3 text-right">Giá trị PO (VAT)</th>
               <th class="py-2.5 px-3 text-right rounded-tr-lg">Thực thu 09/12</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-[var(--card-border)]">
             <tr class="hover:bg-[var(--content)]/60">
-              <td class="py-2.5 px-3"><span class="text-xs font-bold px-2 py-0.5 rounded-full rpb-badge-pending">Chờ cọc 40%</span></td>
+              <td class="py-2.5 px-3"><span class="text-[11px] font-bold px-2 py-0.5 rounded-full reg-nam whitespace-nowrap">Miền Nam</span></td>
+              <td class="py-2.5 px-3"><span class="text-xs font-bold px-2 py-0.5 rounded-full rpb-badge-pending whitespace-nowrap">Chờ cọc 40%</span></td>
               <td class="py-2.5 px-3 font-semibold">Bạch Khởi <span class="font-normal text-xs text-[var(--muted-foreground)]">(Kiệt, Lan)</span></td>
-              <td class="py-2.5 px-3">ĐĐH Dự án 09/12 (103 SP): 41 ghế M1085-03, 19 bàn cụm 2L, 2 bàn Manifesto, 41 tủ di động • Đã gửi XN đơn lúc 16:13</td>
-              <td class="py-2.5 px-3 text-xs">Giao 30/12 • Cọc 40% (115,86 tr), 30% trước giao, 30% CN 30n</td>
+              <td class="py-2.5 px-3">ĐĐH Dự án 09/12 (103 SP: 41 ghế M1085-03, 21 bàn Manifesto, 41 tủ) • giao 30/12</td>
               <td class="py-2.5 px-3 text-right font-bold text-[#B84A18] tabular-nums">289.642.930 đ</td>
               <td class="py-2.5 px-3 text-right text-xs text-[#B45309] font-semibold">Chờ cọc 115,86 tr</td>
             </tr>
             <tr class="hover:bg-[var(--content)]/60">
-              <td class="py-2.5 px-3"><span class="text-xs font-bold px-2 py-0.5 rounded-full rpb-badge-pending">Chờ duyệt cọc</span></td>
+              <td class="py-2.5 px-3"><span class="text-[11px] font-bold px-2 py-0.5 rounded-full reg-nam whitespace-nowrap">Miền Nam</span></td>
+              <td class="py-2.5 px-3"><span class="text-xs font-bold px-2 py-0.5 rounded-full rpb-badge-pending whitespace-nowrap">Chờ duyệt</span></td>
               <td class="py-2.5 px-3 font-semibold">Đông Gia <span class="font-normal text-xs text-[var(--muted-foreground)]">(Kiệt, Lan)</span></td>
-              <td class="py-2.5 px-3">ĐĐH 09/12: 40 ghế M1039 màu đen (lắp giao Q.12) • Đã sửa điều khoản theo chuẩn cũ, khách đang trình sếp duyệt</td>
-              <td class="py-2.5 px-3 text-xs">Giao 29/12 • Cọc 40% (26,48 tr), 30% trước giao, 30% CN 15n</td>
+              <td class="py-2.5 px-3">ĐĐH 09/12: 40 ghế M1039 đen • giao 29/12 (sửa ĐK chuẩn cũ, đang trình sếp)</td>
               <td class="py-2.5 px-3 text-right font-bold text-[#B84A18] tabular-nums">66.199.982 đ</td>
               <td class="py-2.5 px-3 text-right text-xs text-[#B45309] font-semibold">Chờ cọc 26,48 tr</td>
             </tr>
             <tr class="hover:bg-[var(--content)]/60">
-              <td class="py-2.5 px-3"><span class="text-xs font-bold px-2 py-0.5 rounded-full rpb-badge-ord">Chốt / PO</span></td>
+              <td class="py-2.5 px-3"><span class="text-[11px] font-bold px-2 py-0.5 rounded-full reg-nam whitespace-nowrap">Miền Nam</span></td>
+              <td class="py-2.5 px-3"><span class="text-xs font-bold px-2 py-0.5 rounded-full rpb-badge-ord whitespace-nowrap">Chốt / PO</span></td>
               <td class="py-2.5 px-3 font-semibold">Phi Tuấn <span class="font-normal text-xs text-[var(--muted-foreground)]">(Nghĩa, Lan)</span></td>
-              <td class="py-2.5 px-3">PO <strong>265552</strong>: 16 ghế M1016-02 màu đen (lắp giao 18 Phạm Văn Bạch) • Khách xác nhận "đúng rồi nhe"</td>
-              <td class="py-2.5 px-3 text-xs">Giao 19/12 • CN 15 ngày</td>
+              <td class="py-2.5 px-3">PO <strong>265552</strong>: 16 ghế M1016-02 đen • giao 19/12 (CN 15n)</td>
               <td class="py-2.5 px-3 text-right font-bold tabular-nums">14.863.997 đ</td>
               <td class="py-2.5 px-3 text-right text-xs text-[var(--muted-foreground)]">0 đ (CN 15n)</td>
             </tr>
             <tr class="hover:bg-[var(--content)]/60">
-              <td class="py-2.5 px-3"><span class="text-xs font-bold px-2 py-0.5 rounded-full rpb-badge-ord">Chốt / PO</span></td>
+              <td class="py-2.5 px-3"><span class="text-[11px] font-bold px-2 py-0.5 rounded-full reg-nam whitespace-nowrap">Miền Nam</span></td>
+              <td class="py-2.5 px-3"><span class="text-xs font-bold px-2 py-0.5 rounded-full rpb-badge-ord whitespace-nowrap">Chốt / PO</span></td>
               <td class="py-2.5 px-3 font-semibold">Hồng Nam <span class="font-normal text-xs text-[var(--muted-foreground)]">(Kiệt, Lan)</span></td>
-              <td class="py-2.5 px-3">ĐĐH 09/12: 4 ghế Sofa SB-01 + 1 ghế ARBON 01 + tặng 2 Sofa đôn (lắp giao 288 Ngô Gia Tự, Q.10)</td>
-              <td class="py-2.5 px-3 text-xs">Giao 23/12 • CN 15 ngày</td>
+              <td class="py-2.5 px-3">ĐĐH 09/12: 4 ghế Sofa SB-01 + 1 ARBON 01 + tặng 2 Sofa đôn • giao 23/12</td>
               <td class="py-2.5 px-3 text-right font-bold tabular-nums">14.672.000 đ</td>
               <td class="py-2.5 px-3 text-right text-xs text-[var(--muted-foreground)]">0 đ (CN 15n)</td>
             </tr>
             <tr class="hover:bg-[var(--content)]/60">
-              <td class="py-2.5 px-3"><span class="text-xs font-bold px-2 py-0.5 rounded-full rpb-badge-ord">Chốt / PO</span></td>
+              <td class="py-2.5 px-3"><span class="text-[11px] font-bold px-2 py-0.5 rounded-full reg-nam whitespace-nowrap">Miền Nam</span></td>
+              <td class="py-2.5 px-3"><span class="text-xs font-bold px-2 py-0.5 rounded-full rpb-badge-ord whitespace-nowrap">Chốt / PO</span></td>
               <td class="py-2.5 px-3 font-semibold">Bạch Khởi <span class="font-normal text-xs text-[var(--muted-foreground)]">(3 đơn lẻ)</span></td>
-              <td class="py-2.5 px-3">PO <strong>265574</strong> (4 ghế M1101 D-01: 5.184.000 đ) + PO <strong>265514</strong> (4 ghế M1101_T-02 ĐN: 4.835.998 đ) + PO <strong>265562</strong> (3 ghế Vĩnh Long: 3.626.999 đ) • Khách đã OK</td>
-              <td class="py-2.5 px-3 text-xs">Giao 14–15/12 • CN 30 ngày</td>
+              <td class="py-2.5 px-3">PO <strong>265574</strong> (5,18 tr) + PO <strong>265514</strong> (4,84 tr) + PO <strong>265562</strong> (3,63 tr) • 11 ghế M1101</td>
               <td class="py-2.5 px-3 text-right font-bold tabular-nums">13.646.997 đ</td>
               <td class="py-2.5 px-3 text-right text-xs text-[var(--muted-foreground)]">0 đ (CN 30n)</td>
             </tr>
             <tr class="hover:bg-[var(--content)]/60">
-              <td class="py-2.5 px-3"><span class="text-xs font-bold px-2 py-0.5 rounded-full rpb-badge-ord">Chốt / PO</span></td>
+              <td class="py-2.5 px-3"><span class="text-[11px] font-bold px-2 py-0.5 rounded-full reg-nam whitespace-nowrap">Miền Nam</span></td>
+              <td class="py-2.5 px-3"><span class="text-xs font-bold px-2 py-0.5 rounded-full rpb-badge-ord whitespace-nowrap">Chốt / PO</span></td>
               <td class="py-2.5 px-3 font-semibold">Hoàng Phát <span class="font-normal text-xs text-[var(--muted-foreground)]">(Kiệt, Lan)</span></td>
-              <td class="py-2.5 px-3">PO <strong>265565</strong>: 6 ghế M1101 T-01 (đóng thùng không lắp, Thủ Đức) • Khách OK tiến độ</td>
-              <td class="py-2.5 px-3 text-xs">Giao 28/12 • CN 7 ngày</td>
+              <td class="py-2.5 px-3">PO <strong>265565</strong>: 6 ghế M1101 T-01 (đóng thùng) • giao 28/12 (CN 7n)</td>
               <td class="py-2.5 px-3 text-right font-bold tabular-nums">8.298.003 đ</td>
               <td class="py-2.5 px-3 text-right text-xs text-[var(--muted-foreground)]">0 đ (CN 7n)</td>
             </tr>
             <tr class="hover:bg-[var(--content)]/60">
-              <td class="py-2.5 px-3"><span class="text-xs font-bold px-2 py-0.5 rounded-full rpb-badge-ord">Chốt / PO</span></td>
-              <td class="py-2.5 px-3 font-semibold">Tân Thịnh Phát <span class="font-normal text-xs text-[var(--muted-foreground)]">(Thuận Thuận Hòa)</span></td>
-              <td class="py-2.5 px-3">PO <strong>265577</strong>: 1 ghế M1101_D04 (sẵn kho) + 15.000 đ phí giao hàng (338 Ngô Gia Tự)</td>
-              <td class="py-2.5 px-3 text-xs">Giao 11/12 • CN 7 ngày</td>
+              <td class="py-2.5 px-3"><span class="text-[11px] font-bold px-2 py-0.5 rounded-full reg-nam whitespace-nowrap">Miền Nam</span></td>
+              <td class="py-2.5 px-3"><span class="text-xs font-bold px-2 py-0.5 rounded-full rpb-badge-ord whitespace-nowrap">Chốt / PO</span></td>
+              <td class="py-2.5 px-3 font-semibold">Tân Thịnh Phát <span class="font-normal text-xs text-[var(--muted-foreground)]">(Kiệt, Lan)</span></td>
+              <td class="py-2.5 px-3">PO <strong>265577</strong> (Thuận Thuận Hòa): 1 ghế M1101_D04 + 15k ship • giao 11/12</td>
               <td class="py-2.5 px-3 text-right font-bold tabular-nums">1.455.200 đ</td>
               <td class="py-2.5 px-3 text-right text-xs text-[var(--muted-foreground)]">0 đ (CN 7n)</td>
             </tr>
             <tr class="hover:bg-[var(--content)]/60">
-              <td class="py-2.5 px-3"><span class="text-xs font-bold px-2 py-0.5 rounded-full rpb-badge-info">Chốt chờ PO</span></td>
-              <td class="py-2.5 px-3 font-semibold">Duy Phúc Hòa Phát <span class="font-normal text-xs text-[var(--muted-foreground)]">(Hoan, Nghĩa)</span></td>
-              <td class="py-2.5 px-3">Đặt 12 ghế M1110D-01 chân nhựa (kẹt khung đen, khách từ chối đổi xám) + đặt thêm 7 ghế (1 TP lưng cao + 6 lưng trung đen)</td>
-              <td class="py-2.5 px-3 text-xs">Hoan đã báo lên đơn • Đang xử lý khung đen</td>
-              <td class="py-2.5 px-3 text-right italic text-xs text-[var(--muted-foreground)]">Chưa xuất PO giá</td>
-              <td class="py-2.5 px-3 text-right text-xs text-[var(--muted-foreground)]">—</td>
-            </tr>
-            <tr class="hover:bg-[var(--content)]/60">
-              <td class="py-2.5 px-3"><span class="text-xs font-bold px-2 py-0.5 rounded-full rpb-badge-info">Chốt chờ PO</span></td>
+              <td class="py-2.5 px-3"><span class="text-[11px] font-bold px-2 py-0.5 rounded-full reg-tay whitespace-nowrap">Miền Tây</span></td>
+              <td class="py-2.5 px-3"><span class="text-xs font-bold px-2 py-0.5 rounded-full rpb-badge-info whitespace-nowrap">Chốt chờ PO</span></td>
               <td class="py-2.5 px-3 font-semibold">Đảm Thúy Như <span class="font-normal text-xs text-[var(--muted-foreground)]">(Liên, Tâm)</span></td>
-              <td class="py-2.5 px-3">Chốt 3 sofa bed (1 cái màu đánh dấu + 2 cái đỏ như cũ) • Dương Tâm &amp; RPB đã xác nhận OK</td>
-              <td class="py-2.5 px-3 text-xs">Tiến độ 7 ngày</td>
-              <td class="py-2.5 px-3 text-right italic text-xs text-[var(--muted-foreground)]">Chưa xuất PO giá</td>
+              <td class="py-2.5 px-3">Chốt 3 sofa bed (1 màu đánh dấu + 2 đỏ, tiến độ 7 ngày)</td>
+              <td class="py-2.5 px-3 text-right italic text-xs text-[var(--muted-foreground)]">Chưa xuất PO</td>
               <td class="py-2.5 px-3 text-right text-xs text-[var(--muted-foreground)]">—</td>
             </tr>
             <tr class="bg-emerald-500/5 hover:bg-emerald-500/10">
-              <td class="py-2.5 px-3"><span class="text-xs font-bold px-2 py-0.5 rounded-full rpb-badge-debt">Thu tiền UNC</span></td>
-              <td class="py-2.5 px-3 font-semibold">Duy Phúc Hòa Phát ĐN <span class="font-normal text-xs text-[var(--muted-foreground)]">(Nghĩa)</span></td>
-              <td class="py-2.5 px-3">UNC ACB Số <strong>4479</strong> (10:36 ngày 09/12/2026) → TK Eximbank RPB 140214851002365 • Nghĩa đã xác nhận cảm ơn</td>
-              <td class="py-2.5 px-3 text-xs">Đã ký số ACB Signature</td>
-              <td class="py-2.5 px-3 text-right text-[var(--muted-foreground)]">—</td>
-              <td class="py-2.5 px-3 text-right font-extrabold text-[#1F6B38] tabular-nums">11.064.012 đ</td>
-            </tr>
-            <tr class="bg-emerald-500/5 hover:bg-emerald-500/10">
-              <td class="py-2.5 px-3"><span class="text-xs font-bold px-2 py-0.5 rounded-full rpb-badge-debt">Thu tiền UNC</span></td>
-              <td class="py-2.5 px-3 font-semibold">Thành Viên - M. Tây <span class="font-normal text-xs text-[var(--muted-foreground)]">(Tâm)</span></td>
-              <td class="py-2.5 px-3">VCB DigiBiz <strong>10:02 09/12/2026</strong> • Ref <code class="text-xs">INPLIBFTGLR1JTM4</code> (đã loại trừ ảnh cọc cũ 28/11 trùng số tiền 9,53 tr) • <span class="text-[#B8332A] font-semibold">Chưa reply xác nhận</span></td>
-              <td class="py-2.5 px-3 text-xs">TT tất toán đơn hàng</td>
+              <td class="py-2.5 px-3"><span class="text-[11px] font-bold px-2 py-0.5 rounded-full reg-tay whitespace-nowrap">Miền Tây</span></td>
+              <td class="py-2.5 px-3"><span class="text-xs font-bold px-2 py-0.5 rounded-full rpb-badge-debt whitespace-nowrap">Thu UNC</span></td>
+              <td class="py-2.5 px-3 font-semibold">Thành Viên <span class="font-normal text-xs text-[var(--muted-foreground)]">(Tâm)</span></td>
+              <td class="py-2.5 px-3">VCB 10:02 09/12 • Ref <code>INPLIBFTGLR1JTM4</code> (loại ảnh cọc 28/11) • <span class="text-[#B8332A] font-semibold">Chưa reply</span></td>
               <td class="py-2.5 px-3 text-right text-[var(--muted-foreground)]">—</td>
               <td class="py-2.5 px-3 text-right font-extrabold text-[#1F6B38] tabular-nums">9.529.560 đ</td>
             </tr>
+            <tr class="bg-emerald-500/5 hover:bg-emerald-500/10">
+              <td class="py-2.5 px-3"><span class="text-[11px] font-bold px-2 py-0.5 rounded-full reg-other whitespace-nowrap">Chưa gắn KV</span></td>
+              <td class="py-2.5 px-3"><span class="text-xs font-bold px-2 py-0.5 rounded-full rpb-badge-debt whitespace-nowrap">UNC + Đơn mới</span></td>
+              <td class="py-2.5 px-3 font-semibold">Duy Phúc Hòa Phát.ĐN <span class="font-normal text-xs text-[var(--muted-foreground)]">(Hoan, Nghĩa)</span></td>
+              <td class="py-2.5 px-3">UNC ACB <strong>#4479</strong> (10:36) + đặt mới 19 ghế (12 M1110D kẹt khung đen + 7 ghế thêm)</td>
+              <td class="py-2.5 px-3 text-right italic text-xs text-[var(--muted-foreground)]">Chưa xuất PO</td>
+              <td class="py-2.5 px-3 text-right font-extrabold text-[#1F6B38] tabular-nums">11.064.012 đ</td>
+            </tr>
             <tr class="bg-red-500/5 hover:bg-red-500/10">
-              <td class="py-2.5 px-3"><span class="text-xs font-bold px-2 py-0.5 rounded-full rpb-badge-risk">Đòi công nợ</span></td>
-              <td class="py-2.5 px-3 font-semibold">Tổng Kho NT - M. Bắc <span class="font-normal text-xs text-[var(--muted-foreground)]">(Hải Anh, Hiệp)</span></td>
-              <td class="py-2.5 px-3">Gửi Sổ chi tiết phải thu T10–T11 lúc 16:28 đòi thanh toán sớm HĐ 3457 (31/10) &amp; HĐ 3660 (17/11)</td>
-              <td class="py-2.5 px-3 text-xs">CN 15 ngày — Quá hạn</td>
+              <td class="py-2.5 px-3"><span class="text-[11px] font-bold px-2 py-0.5 rounded-full reg-bac whitespace-nowrap">Miền Bắc</span></td>
+              <td class="py-2.5 px-3"><span class="text-xs font-bold px-2 py-0.5 rounded-full rpb-badge-risk whitespace-nowrap">Đòi công nợ</span></td>
+              <td class="py-2.5 px-3 font-semibold">Tổng Kho NT <span class="font-normal text-xs text-[var(--muted-foreground)]">(Hải Anh, Hiệp)</span></td>
+              <td class="py-2.5 px-3">Sổ phải thu T10–T11 gửi lúc 16:28 đòi HĐ 3457 (31/10) &amp; HĐ 3660 (17/11) — quá hạn</td>
               <td class="py-2.5 px-3 text-right text-[var(--muted-foreground)]">—</td>
               <td class="py-2.5 px-3 text-right font-bold text-[#B8332A] tabular-nums">Nợ 67.569.996 đ</td>
             </tr>
             <tr class="bg-[#D9581A]/10 font-extrabold border-t-2 border-[#C88E68]">
-              <td colspan="4" class="py-3 px-3 text-xs sm:text-sm">TỔNG XÁC MINH NGÀY 09/12/2026 <span class="font-normal text-xs text-[var(--muted-foreground)]">(7 PO chốt ngay: 52.936.197 đ • 2 PO dự án chờ cọc: 355.842.912 đ • chưa tính 2 đơn chờ giá)</span></td>
+              <td colspan="4" class="py-3 px-3 text-xs sm:text-sm">TỔNG XÁC MINH NGÀY 09/12/2026 <span class="font-normal text-xs text-[var(--muted-foreground)]">(M.Nam 408,78 tr PO • M.Tây 9,53 tr UNC • Chưa gắn KV 11,06 tr UNC • M.Bắc đòi nợ 67,57 tr)</span></td>
               <td class="py-3 px-3 text-right text-[#B84A18] tabular-nums">408.779.109 đ*</td>
               <td class="py-3 px-3 text-right text-[#1F6B38] tabular-nums">20.593.572 đ</td>
             </tr>
@@ -290,44 +381,55 @@
     <!-- 5 CRITICAL ISSUES -->
     <section class="bg-[var(--card)] border border-[#B8332A]/40 border-l-4 border-l-[#B8332A] rounded-xl p-4 shadow-sm space-y-2.5">
       <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--card-border)]">
-        <h2 class="text-base font-bold text-[#B8332A]">5 Sự Cố &amp; Điểm Nghẽn Cần Chỉ Đạo Xử Lý Ngay</h2>
+        <h2 class="text-base font-bold text-[#B8332A]">5 Sự Cố &amp; Điểm Nghẽn Cần Chỉ Đạo Xử Lý Ngay (Theo Khu Vực)</h2>
         <span class="text-xs font-bold px-2.5 py-0.5 rounded-full rpb-badge-risk">Ưu tiên sáng 10/12</span>
       </div>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs sm:text-sm">
         <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--card-border)]">
-          <div class="flex items-center gap-2 mb-1">
+          <div class="flex flex-wrap items-center gap-1.5 mb-1">
             <span class="px-2 py-0.5 rounded text-[11px] font-extrabold bg-[#B8332A] text-white">KHẨN #1</span>
-            <strong class="text-[var(--foreground)]">Đứt gãy linh kiện diện rộng (6 đại lý bị kẹt)</strong>
+            <span class="text-[11px] font-bold px-1.5 py-0.5 rounded reg-nam">M. Nam</span>
+            <span class="text-[11px] font-bold px-1.5 py-0.5 rounded reg-other">Chưa KV</span>
+            <strong class="text-[var(--foreground)]">Đứt gãy linh kiện diện rộng (6 đại lý)</strong>
           </div>
-          <p class="text-[var(--muted-foreground)] leading-relaxed"><strong>Trung Phạm</strong> (M1102 trễ nửa tháng cho khách nước ngoài, căng thẳng trong nhóm), <strong>QT.HOME</strong> (hẹn 7 ngày khách chưa có ghế ngồi, hỏi lịch chưa trả lời), <strong>Trọng Tín</strong> ("hàng lâu quá luôn á"), <strong>Duy Phúc</strong> (thiếu khung đen 12 ghế M1110D), <strong>Minh Anh House</strong> (hết Nester 01 phải chờ 40–45 ngày), <strong>Bạch Khởi</strong> (đơn cũ chờ LK NCC). <strong>→ Nhà máy cần công bố bảng lịch về LK &amp; cam kết ngày giao cụ thể sáng 10/12.</strong></p>
+          <p class="text-[var(--muted-foreground)] leading-relaxed"><strong>M. Nam:</strong> Trung Phạm (M1102 trễ nửa tháng cho khách nước ngoài), QT.HOME (quá hẹn 7 ngày), Trọng Tín, Minh Anh House (chờ 40–45n), Bạch Khởi. <strong>Chưa KV:</strong> Duy Phúc.ĐN (thiếu khung đen 12 ghế M1110D). <strong>→ Nhà máy công bố lịch về LK &amp; ngày giao sáng 10/12.</strong></p>
         </div>
         <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--card-border)]">
-          <div class="flex items-center gap-2 mb-1">
+          <div class="flex flex-wrap items-center gap-1.5 mb-1">
             <span class="px-2 py-0.5 rounded text-[11px] font-extrabold bg-[#B8332A] text-white">KHẨN #2</span>
-            <strong class="text-[var(--foreground)]">2 đại lý nhắn tài chính cả ngày chưa ai phản hồi</strong>
+            <span class="text-[11px] font-bold px-1.5 py-0.5 rounded reg-bac">M. Bắc</span>
+            <span class="text-[11px] font-bold px-1.5 py-0.5 rounded reg-tay">M. Tây</span>
+            <strong class="text-[var(--foreground)]">2 đại lý nhắn tài chính chưa phản hồi cả ngày</strong>
           </div>
-          <p class="text-[var(--muted-foreground)] leading-relaxed"><strong>Tân Hoài An</strong> (11:17) xin kết xuất công nợ từ đầu năm để đối chiếu nhưng chưa ai trả lời; <strong>Thành Viên</strong> (10:03) gửi UNC 9,53 tr thanh toán đơn hàng nhưng không có phản hồi xác nhận đã nhận tiền. <strong>→ Kế toán &amp; Dương Tâm xác nhận ngay sáng 10/12.</strong></p>
+          <p class="text-[var(--muted-foreground)] leading-relaxed"><strong>M. Bắc:</strong> Tân Hoài An (11:17) xin kết xuất công nợ từ đầu năm chưa ai trả lời. <strong>M. Tây:</strong> Thành Viên (10:03) gửi UNC 9,53 tr chưa được xác nhận đã nhận tiền. <strong>→ Kế toán &amp; Dương Tâm xác nhận ngay sáng 10/12.</strong></p>
         </div>
         <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--card-border)]">
-          <div class="flex items-center gap-2 mb-1">
+          <div class="flex flex-wrap items-center gap-1.5 mb-1">
             <span class="px-2 py-0.5 rounded text-[11px] font-extrabold bg-[#D9581A] text-white">LƯU Ý #3</span>
-            <strong class="text-[var(--foreground)]">Bám cọc 2 đơn lớn (142,34 tr) &amp; Đòi nợ 67,57 tr</strong>
+            <span class="text-[11px] font-bold px-1.5 py-0.5 rounded reg-nam">M. Nam</span>
+            <span class="text-[11px] font-bold px-1.5 py-0.5 rounded reg-bac">M. Bắc</span>
+            <strong class="text-[var(--foreground)]">Bám cọc 142,34 tr &amp; Đòi nợ quá hạn 67,57 tr</strong>
           </div>
-          <p class="text-[var(--muted-foreground)] leading-relaxed"><strong>Bạch Khởi</strong> (đơn 289,64 tr — cần thu cọc 40% = <strong>115,86 tr</strong>) &amp; <strong>Đông Gia</strong> (đơn 66,20 tr — cọc 40% = <strong>26,48 tr</strong> đang trình sếp); <strong>Tổng Kho NT</strong> còn nợ quá hạn <strong>67,57 tr</strong> từ HĐ 31/10 &amp; 17/11. <strong>→ Kiệt, Lan &amp; Hải Anh thúc giải ngân ngay trong ngày 10/12.</strong></p>
+          <p class="text-[var(--muted-foreground)] leading-relaxed"><strong>M. Nam:</strong> Bạch Khởi chờ cọc 40% (115,86 tr) &amp; Đông Gia trình sếp cọc 40% (26,48 tr). <strong>M. Bắc:</strong> Tổng Kho NT còn nợ quá hạn 67,57 tr từ T10–T11. <strong>→ Kiệt, Lan &amp; Hải Anh thúc giải ngân 10/12.</strong></p>
         </div>
         <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--card-border)]">
-          <div class="flex items-center gap-2 mb-1">
+          <div class="flex flex-wrap items-center gap-1.5 mb-1">
             <span class="px-2 py-0.5 rounded text-[11px] font-extrabold bg-[#D9581A] text-white">LƯU Ý #4</span>
-            <strong class="text-[var(--foreground)]">Treo phản hồi tồn kho &amp; lịch giao (Đậm Đà, Viết Vinh, Phi Tuấn)</strong>
+            <span class="text-[11px] font-bold px-1.5 py-0.5 rounded reg-tay">M. Tây</span>
+            <span class="text-[11px] font-bold px-1.5 py-0.5 rounded reg-nam">M. Nam</span>
+            <strong class="text-[var(--foreground)]">Treo phản hồi kho/lịch giao &amp; bảo hành</strong>
           </div>
-          <p class="text-[var(--muted-foreground)] leading-relaxed"><strong>Đậm Đà</strong> cần gấp 02 băng chờ 4 ghế kiểm tra phòng mạch nhưng từ 10:48 báo check kho chưa trả lời lại; <strong>Viết Vinh</strong> hỏi lịch giao 08:57 đến hết ngày chưa cập nhật; <strong>Phi Tuấn</strong> nhắc pen bảo hành ("ngày nào khách cũng hỏi", Nghĩa hẹn thứ 6). <strong>→ Chốt dứt điểm sáng 10/12.</strong></p>
+          <p class="text-[var(--muted-foreground)] leading-relaxed"><strong>M. Tây:</strong> Đậm Đà cần gấp 02 băng chờ 4 ghế kiểm tra phòng mạch (check kho từ 10:48 chưa trả lời lại). <strong>M. Nam:</strong> Viết Vinh hỏi hàng 08:57 chưa cập nhật lịch; Phi Tuấn giục pen bảo hành nhiều ngày (hẹn T6).</p>
         </div>
         <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--card-border)] md:col-span-2">
-          <div class="flex items-center gap-2 mb-1">
+          <div class="flex flex-wrap items-center gap-1.5 mb-1">
             <span class="px-2 py-0.5 rounded text-[11px] font-extrabold bg-[#8C5A1B] text-white">VẬN HÀNH #5</span>
-            <strong class="text-[var(--foreground)]">Kỷ luật nhắn nhóm &amp; Thống nhất điều khoản PO đại lý</strong>
+            <span class="text-[11px] font-bold px-1.5 py-0.5 rounded reg-nam">M. Nam</span>
+            <span class="text-[11px] font-bold px-1.5 py-0.5 rounded reg-tay">M. Tây</span>
+            <span class="text-[11px] font-bold px-1.5 py-0.5 rounded reg-other">Chuẩn hóa tên nhóm</span>
+            <strong class="text-[var(--foreground)]">Kỷ luật nhắn nhóm &amp; Chuẩn hóa ký hiệu khu vực</strong>
           </div>
-          <p class="text-[var(--muted-foreground)] leading-relaxed"><strong>Đông Gia</strong> phải sửa PO 2 lần (10:20 → 10:51) do tự đổi lịch cọc từ 3 đợt sang 2 đợt khác với mẫu kế toán khách đã lưu; <strong>Đảm Thúy Như</strong> có 4 tin nhắn nội bộ gửi nhầm vào nhóm khách lúc 12:00 rồi thu hồi; <strong>Trung Phạm</strong> hiểu nhầm giữa đơn cũ/mới khiến khách phản hồi gay gắt. <strong>→ Rà kỹ điều khoản &amp; đối chiếu mã đơn trước khi gửi vào nhóm đại lý.</strong></p>
+          <p class="text-[var(--muted-foreground)] leading-relaxed">PO Đông Gia (M. Nam) phải sửa 2 lần do lệch điều khoản cọc cũ; Đảm Thúy Như (M. Tây) gửi nhầm 4 tin nội bộ lúc 12:00 rồi thu hồi; ngoài ra 3 nhóm (<code>RPB - DUY PHÚC HOÀ PHÁT.ĐN</code>, <code>Đặt hàng LUXVIE- RPB</code>, <code>TÂN HƯNG LONG - THE MIA RPB</code>) chưa gắn ký hiệu <code>M. ...</code> trong tên nhóm — đề xuất bổ sung để tự động gộp chuẩn 100%.</p>
         </div>
       </div>
     </section>
@@ -347,42 +449,42 @@
             <span class="font-bold">1. Tiếp nhận &amp; Phản hồi (SLA)</span>
             <span class="font-extrabold text-[#1F6B38]">8,0/10</span>
           </div>
-          <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">15/19 ca đạt ≤ 15p (78,9%), nhiều ca dưới 1 phút (Trung Phạm 24s, Mỹ Linh 29s, Luxvie 31s, Đông Sài Gòn 37s). Tuy nhiên vẫn để lọt 2 ca tài chính chưa trả lời (Tân Hoài An, Thành Viên).</p>
+          <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">15/19 ca đạt ≤ 15p (78,9%), 5 ca &lt; 1 phút (Trung Phạm, Mỹ Linh, Luxvie, Đông Sài Gòn, Viết Vinh). Điểm trừ: sót 2 ca tài chính ở M. Bắc (Tân Hoài An) và M. Tây (Thành Viên).</p>
         </div>
         <div class="p-3.5 rounded-xl bg-[var(--content)] border border-[var(--card-border)] space-y-1.5">
           <div class="flex items-center justify-between">
             <span class="font-bold">2. Tư vấn kỹ thuật &amp; Báo giá</span>
             <span class="font-extrabold text-[#1F6B38]">8,5/10</span>
           </div>
-          <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">Điểm sáng lớn: Đông Sài Gòn nhận đủ kích thước 4 mã cho dự án 226 ghế; Tân Hưng Long nhận 18 ảnh mẫu nhanh gọn; Winchair được Hoan linh hoạt mượn ghế mẫu 3 ngày; Đăng Cường Phát được chốt tiến độ gấp 40 ghế kịp 18–19/12.</p>
+          <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">M. Nam nổi bật với cơ hội Đông Sài Gòn (226 ghế), Đăng Cường Phát (40 ghế), Winchair (mượn ghế mẫu 3 ngày); Tân Hưng Long nhận 18 ảnh mẫu nhanh gọn; M. Trung (Đoàn Gia Phát) tư vấn đủ bảng màu da.</p>
         </div>
         <div class="p-3.5 rounded-xl bg-[var(--content)] border border-[var(--card-border)] space-y-1.5">
           <div class="flex items-center justify-between">
             <span class="font-bold">3. Tồn kho &amp; Tiến độ nhà máy</span>
             <span class="font-extrabold text-[#B8332A]">4,5/10</span>
           </div>
-          <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">Nút thắt nghiêm trọng nhất trong ngày: 6 nhóm cùng vướng thiếu linh kiện/chậm xưởng (Trung Phạm, QT.HOME, Trọng Tín, Duy Phúc, Minh Anh House, Bạch Khởi); 3 nhóm chờ check kho/xưởng chưa nhận lại lịch chốt (Đậm Đà, Viết Vinh, QT.HOME).</p>
+          <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">Điểm nghẽn lớn nhất tập trung tại M. Nam (5 nhóm kẹt LK) và Duy Phúc.ĐN (thiếu khung đen); Đậm Đà (M. Tây) &amp; Viết Vinh (M. Nam) chờ phản hồi kho/xưởng đến cuối ngày chưa có lịch.</p>
         </div>
         <div class="p-3.5 rounded-xl bg-[var(--content)] border border-[var(--card-border)] space-y-1.5">
           <div class="flex items-center justify-between">
             <span class="font-bold">4. Lên PO &amp; Điều khoản cọc</span>
             <span class="font-extrabold text-[#B45309]">7,5/10</span>
           </div>
-          <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">Xuất được 9 PO rõ giá trị tổng 408,78 tr (đặc biệt đơn Bạch Khởi 289,64 tr &amp; Đông Gia 66,20 tr). Cần khắc phục lỗi đổi điều khoản cọc trên PO Đông Gia gây chỉnh sửa 2 lần và sớm xuất PO giá cho Duy Phúc, Đảm Thúy Như.</p>
+          <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">M. Nam xuất 9 PO tổng 408,78 tr (dự án Bạch Khởi 289,64 tr &amp; Đông Gia 66,20 tr). Cần khắc phục lỗi lệch điều khoản cọc trên PO Đông Gia và sớm xuất PO giá cho Đảm Thúy Như (M. Tây), Duy Phúc.</p>
         </div>
         <div class="p-3.5 rounded-xl bg-[var(--content)] border border-[var(--card-border)] space-y-1.5">
           <div class="flex items-center justify-between">
             <span class="font-bold">5. Giao nhận, Đóng gói &amp; Chứng từ</span>
             <span class="font-extrabold text-[#1F6B38]">8,5/10</span>
           </div>
-          <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">Vận hành hậu cần rất tốt: Luxvie bàn giao Lalamove có ảnh xác nhận; 179.ĐN chốt quấn bìa carton đi xa; KSH hoàn thiện CNXX/CNCL gửi bản nháp trong ngày; Việt Nội Thất đổi pháp nhân Đa Lợi mượt mà.</p>
+          <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">Hoạt động đều khắp 4 miền: M. Trung (KSH hoàn thiện CNXX/CNCL), M. Bắc (Việt Nội Thất đổi pháp nhân Đa Lợi), M. Nam (Luxvie bàn giao Lalamove, 179.ĐN chốt quấn bìa carton).</p>
         </div>
         <div class="p-3.5 rounded-xl bg-[var(--content)] border border-[var(--card-border)] space-y-1.5">
           <div class="flex items-center justify-between">
             <span class="font-bold">6. Bảo hành &amp; Thu hồi công nợ</span>
             <span class="font-extrabold text-[#B45309]">6,8/10</span>
           </div>
-          <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">Hợp Phát được chủ động chốt kỹ thuật qua sáng 10/12 rất đúng hẹn; thu về 20,59 tr UNC. Điểm trừ: Phi Tuấn vẫn phải giục pen bảo hành nhiều ngày, Thành Viên chưa được xác nhận đã nhận UNC, và Tổng Kho NT còn nợ 67,57 tr.</p>
+          <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">Hợp Phát (M. Nam) xử lý bảo hành rất đúng hẹn; thu 20,59 tr UNC. Điểm trừ: Phi Tuấn giục pen nhiều ngày, Thành Viên (M. Tây) chưa xác nhận UNC, Tổng Kho NT (M. Bắc) còn nợ 67,57 tr.</p>
         </div>
       </div>
     </section>
@@ -391,34 +493,47 @@
     <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 shadow-sm">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 mb-3 border-b border-[var(--card-border)]">
         <div>
-          <h2 class="text-base font-bold">Tra Cứu Diễn Biến Toàn Bộ 31 Nhóm Đại Lý (09/12/2026)</h2>
+          <h2 class="text-base font-bold">Tra Cứu Diễn Biến Toàn Bộ 31 Nhóm Đại Lý (Lọc Theo Khu Vực + Trạng Thái)</h2>
           <p class="text-xs text-[var(--muted-foreground)]">Bấm vào từng dòng để mở rộng diễn biến chi tiết &amp; hành động tiếp theo</p>
         </div>
         <div class="flex items-center gap-2">
-          <input id="searchInput" type="text" placeholder="Tìm đại lý, nhân viên, mã ghế..." class="w-full sm:w-64 px-3 py-1.5 text-xs sm:text-sm rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[#D9581A]" />
+          <input id="searchInput" type="text" placeholder="Tìm đại lý, khu vực, nhân viên, mã ghế..." class="w-full sm:w-68 px-3 py-1.5 text-xs sm:text-sm rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[#D9581A]" />
         </div>
       </div>
 
-      <!-- Filter pills -->
-      <div id="filterBar" class="flex flex-wrap gap-1.5 mb-3">
-        <button data-cat="all" class="tab-btn active text-xs font-semibold px-3 py-1.5 rounded-full border border-[var(--border)] transition">Tất cả (31)</button>
-        <button data-cat="order" class="tab-btn text-xs font-semibold px-3 py-1.5 rounded-full border border-[var(--border)] bg-[var(--content)] transition">Chốt đơn / PO (8)</button>
-        <button data-cat="consult" class="tab-btn text-xs font-semibold px-3 py-1.5 rounded-full border border-[var(--border)] bg-[var(--content)] transition">Tư vấn &amp; Báo giá (8)</button>
-        <button data-cat="issue" class="tab-btn text-xs font-semibold px-3 py-1.5 rounded-full border border-[var(--border)] bg-[var(--content)] transition">Giao trễ &amp; Bảo hành (6)</button>
-        <button data-cat="ops" class="tab-btn text-xs font-semibold px-3 py-1.5 rounded-full border border-[var(--border)] bg-[var(--content)] transition">Thu nợ &amp; Hậu cần (9)</button>
-        <button data-cat="alert" class="tab-btn text-xs font-semibold px-3 py-1.5 rounded-full border border-[#B8332A]/40 text-[#B8332A] bg-[#B8332A]/5 transition">Cần xử lý gấp (10)</button>
+      <!-- Region filter bar -->
+      <div id="regionBar" class="flex flex-wrap items-center gap-1.5 mb-2">
+        <span class="text-xs font-bold text-[var(--muted-foreground)] mr-1">Khu vực:</span>
+        <button data-reg="all" class="reg-btn active text-xs font-semibold px-3 py-1 rounded-full border border-[var(--border)] transition">Tất cả KV (31)</button>
+        <button data-reg="Miền Nam" class="reg-btn text-xs font-semibold px-3 py-1 rounded-full border border-[var(--border)] bg-[var(--content)] transition">Miền Nam (18)</button>
+        <button data-reg="Miền Tây" class="reg-btn text-xs font-semibold px-3 py-1 rounded-full border border-[var(--border)] bg-[var(--content)] transition">Miền Tây (4)</button>
+        <button data-reg="Miền Bắc" class="reg-btn text-xs font-semibold px-3 py-1 rounded-full border border-[var(--border)] bg-[var(--content)] transition">Miền Bắc (3)</button>
+        <button data-reg="Miền Trung" class="reg-btn text-xs font-semibold px-3 py-1 rounded-full border border-[var(--border)] bg-[var(--content)] transition">Miền Trung (3)</button>
+        <button data-reg="Chưa gắn KV" class="reg-btn text-xs font-semibold px-3 py-1 rounded-full border border-[var(--border)] bg-[var(--content)] transition">Chưa gắn KV (3)</button>
+      </div>
+
+      <!-- Category filter pills -->
+      <div id="filterBar" class="flex flex-wrap items-center gap-1.5 mb-3">
+        <span class="text-xs font-bold text-[var(--muted-foreground)] mr-1">Trạng thái:</span>
+        <button data-cat="all" class="tab-btn active text-xs font-semibold px-3 py-1 rounded-full border border-[var(--border)] transition">Tất cả (31)</button>
+        <button data-cat="order" class="tab-btn text-xs font-semibold px-3 py-1 rounded-full border border-[var(--border)] bg-[var(--content)] transition">Chốt đơn / PO (8)</button>
+        <button data-cat="consult" class="tab-btn text-xs font-semibold px-3 py-1 rounded-full border border-[var(--border)] bg-[var(--content)] transition">Tư vấn &amp; Báo giá (8)</button>
+        <button data-cat="issue" class="tab-btn text-xs font-semibold px-3 py-1 rounded-full border border-[var(--border)] bg-[var(--content)] transition">Giao trễ &amp; Bảo hành (6)</button>
+        <button data-cat="ops" class="tab-btn text-xs font-semibold px-3 py-1 rounded-full border border-[var(--border)] bg-[var(--content)] transition">Thu nợ &amp; Hậu cần (9)</button>
+        <button data-cat="alert" class="tab-btn text-xs font-semibold px-3 py-1 rounded-full border border-[#B8332A]/40 text-[#B8332A] bg-[#B8332A]/5 transition">Cần xử lý gấp (14)</button>
       </div>
 
       <div class="overflow-x-auto">
-        <table class="w-full text-left border-collapse text-xs sm:text-sm min-w-[740px]">
+        <table class="w-full text-left border-collapse text-xs sm:text-sm min-w-[820px]">
           <thead>
             <tr class="bg-[var(--content)] border-b border-[var(--border)] text-xs text-[var(--muted-foreground)]">
               <th class="py-2 px-3 w-8">#</th>
+              <th class="py-2 px-3">Khu vực</th>
               <th class="py-2 px-3">Đại lý</th>
               <th class="py-2 px-3">Phân loại</th>
               <th class="py-2 px-3">NV / Tag</th>
               <th class="py-2 px-3 text-center">Tin</th>
-              <th class="py-2 px-3">SLA phản hồi</th>
+              <th class="py-2 px-3">SLA</th>
               <th class="py-2 px-3">Tóm tắt nhanh</th>
             </tr>
           </thead>
@@ -429,7 +544,7 @@
     </section>
 
     <footer class="text-center text-xs text-[var(--muted-foreground)] pt-2 pb-4 border-t border-[var(--card-border)]">
-      Báo cáo tự động hằng ngày • Nguồn: MCP <code class="font-mono">pancake-zalo-daily</code> (Chế độ chỉ đọc) • Công ty TNHH Thương mại Rồng Phương Bắc (RPB)
+      Báo cáo tự động hằng ngày lúc 17:00 • Tách theo 4 khu vực (M. Bắc, M. Trung, M. Nam, M. Tây) • Nguồn: MCP <code class="font-mono">pancake-zalo-daily</code> • Rồng Phương Bắc (RPB)
     </footer>
   </div>
 
@@ -441,8 +556,8 @@
       const pad = 14;
       let left = e.clientX + pad;
       let top = e.clientY - 12;
-      if (left + 290 > window.innerWidth) left = e.clientX - 280;
-      if (top + 110 > window.innerHeight) top = e.clientY - 90;
+      if (left + 295 > window.innerWidth) left = e.clientX - 285;
+      if (top + 115 > window.innerHeight) top = e.clientY - 95;
       tooltip.style.left = Math.max(8, left) + 'px';
       tooltip.style.top = Math.max(8, top) + 'px';
     }
@@ -487,9 +602,7 @@
 
         svg += `<g class="hourly-bar cursor-pointer" data-idx="${i}">`;
         svg += `<rect x="${x}" y="${yCust}" width="${barW}" height="${hCust}" rx="3" fill="#D9581A"/>`;
-        if (hPage > 0) {
-          svg += `<rect x="${x}" y="${yPage}" width="${barW}" height="${hPage}" rx="3" fill="#5B2914"/>`;
-        }
+        if (hPage > 0) svg += `<rect x="${x}" y="${yPage}" width="${barW}" height="${hPage}" rx="3" fill="#5B2914"/>`;
         svg += `<text x="${x + barW / 2}" y="${Math.max(12, yPage - 5)}" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">${total}</text>`;
         svg += `<text x="${x + barW / 2}" y="${H - 8}" text-anchor="middle" font-size="11" fill="currentColor" opacity="0.75">${d.h}</text>`;
         svg += `<rect x="${x - 4}" y="${padT}" width="${barW + 8}" height="${plotH}" fill="transparent"/>`;
@@ -509,10 +622,10 @@
 
     // 2. Funnel Chart
     const funnelData = [
-      { key: 'order', label: 'Chốt đơn / Xuất PO', count: 8, pct: '25,8%', color: '#D9581A', note: '9 PO có giá (408,78 tr) + 2 đơn đặt mới chờ PO giá' },
-      { key: 'consult', label: 'Tư vấn & Báo giá', count: 8, pct: '25,8%', color: '#8C3B14', note: 'Nổi bật: Đông Sài Gòn (226 ghế), Đăng Cường Phát (40 ghế), Winchair' },
-      { key: 'issue', label: 'Giao trễ & Bảo hành', count: 6, pct: '19,4%', color: '#B8332A', note: 'Trung Phạm, QT.HOME, Trọng Tín, Viết Vinh, Mỹ Linh, Hợp Phát' },
-      { key: 'ops', label: 'Thu nợ & Hậu cần', count: 9, pct: '29,0%', color: '#2E6F40', note: 'Thành Viên (UNC), Tổng Kho NT (nợ 67,57 tr), Tân Hoài An, Luxvie, KSH...' }
+      { key: 'order', label: 'Chốt đơn / Xuất PO', count: 8, pct: '25,8%', color: '#D9581A', note: 'M.Nam 6 nhóm (9 PO 408,78 tr) • M.Tây 1 (Đảm Thúy Như) • Chưa KV 1 (Duy Phúc)' },
+      { key: 'consult', label: 'Tư vấn & Báo giá', count: 8, pct: '25,8%', color: '#8C3B14', note: 'M.Nam 5 (Đông SG 226c, Đăng Cường Phát 40c...) • M.Tây 1 • M.Trung 1 • Chưa KV 1' },
+      { key: 'issue', label: 'Giao trễ & Bảo hành', count: 6, pct: '19,4%', color: '#B8332A', note: 'M.Nam 5 (Trung Phạm, QT.HOME, Trọng Tín, Viết Vinh, Hợp Phát) • M.Tây 1 (Mỹ Linh)' },
+      { key: 'ops', label: 'Thu nợ & Hậu cần', count: 9, pct: '29,0%', color: '#2E6F40', note: 'M.Bắc 3 • M.Trung 2 • M.Nam 2 • M.Tây 1 • Chưa KV 1' }
     ];
 
     (function renderFunnel() {
@@ -540,7 +653,7 @@
         el.addEventListener('mouseleave', hideTip);
         el.addEventListener('click', () => {
           setCategory(el.dataset.cat);
-          document.getElementById('filterBar').scrollIntoView({ behavior: 'smooth', block: 'center' });
+          document.getElementById('regionBar').scrollIntoView({ behavior: 'smooth', block: 'center' });
         });
       });
     })();
@@ -548,28 +661,28 @@
     // 3. Revenue & Cashflow Chart
     const revRows = [
       {
-        label: 'PO Dự án lớn chờ cọc (2 PO)',
+        label: 'PO Dự án lớn chờ cọc — M. Nam (2 PO)',
         val: 355.84, max: 410, color: '#D9581A',
         sub: 'Bạch Khởi 289,64 tr (cọc 115,86 tr) + Đông Gia 66,20 tr (cọc 26,48 tr)',
-        tip: '<strong>2 PO dự án lớn đã xuất: 355,84 tr</strong><br/>• Bạch Khởi (103 SP): 289.642.930 đ<br/>• Đông Gia (40 ghế M1039): 66.199.982 đ<br/>→ Cần bám cọc 40% = 142,34 tr'
+        tip: '<strong>2 PO dự án lớn M. Nam: 355,84 tr</strong><br/>• Bạch Khởi (103 SP): 289.642.930 đ<br/>• Đông Gia (40 ghế M1039): 66.199.982 đ<br/>→ Cần bám cọc 40% = 142,34 tr'
       },
       {
-        label: 'PO Chốt / Công nợ ngay (7 PO)',
+        label: 'PO Chốt công nợ ngay — M. Nam (7 PO)',
         val: 52.94, max: 410, color: '#7D3312',
         sub: 'Phi Tuấn 14,86 • Hồng Nam 14,67 • Bạch Khởi 13,65 • Hoàng Phát 8,30 • TTP 1,46',
-        tip: '<strong>7 PO đã chốt công nợ: 52.936.197 đ</strong><br/>• Phi Tuấn: 14.863.997 đ<br/>• Hồng Nam: 14.672.000 đ<br/>• Bạch Khởi (3 PO lẻ): 13.646.997 đ<br/>• Hoàng Phát: 8.298.003 đ<br/>• Tân Thịnh Phát: 1.455.200 đ'
+        tip: '<strong>7 PO M. Nam đã chốt CN: 52.936.197 đ</strong><br/>• Phi Tuấn: 14.863.997 đ<br/>• Hồng Nam: 14.672.000 đ<br/>• Bạch Khởi (3 PO lẻ): 13.646.997 đ<br/>• Hoàng Phát: 8.298.003 đ<br/>• Tân Thịnh Phát: 1.455.200 đ'
       },
       {
-        label: 'Thực thu vào TK 09/12 (2 UNC)',
+        label: 'Thực thu UNC 09/12 — M. Tây & Chưa KV',
         val: 20.59, max: 410, color: '#2E6F40',
-        sub: 'Duy Phúc 11,06 tr (ACB #4479) + Thành Viên 9,53 tr (VCB 09/12)',
-        tip: '<strong>Tiền thực thu 09/12: 20.593.572 đ</strong><br/>• Duy Phúc Hòa Phát: 11.064.012 đ<br/>• Thành Viên: 9.529.560 đ<br/><em>(Đã loại trừ ảnh cọc cũ ngày 28/11 của Thành Viên)</em>'
+        sub: 'Chưa KV: Duy Phúc 11,06 tr • M. Tây: Thành Viên 9,53 tr (loại ảnh cọc 28/11)',
+        tip: '<strong>Tiền thực thu 09/12: 20.593.572 đ</strong><br/>• Chưa KV (Duy Phúc.ĐN): 11.064.012 đ<br/>• M. Tây (Thành Viên): 9.529.560 đ'
       },
       {
-        label: 'Công nợ quá hạn đang đòi (1 nhóm)',
+        label: 'Công nợ quá hạn đang đòi — M. Bắc (1 nhóm)',
         val: 67.57, max: 410, color: '#B8332A',
-        sub: 'Tổng Kho Nội Thất (HĐ 3457 ngày 31/10 & HĐ 3660 ngày 17/11)',
-        tip: '<strong>Công nợ quá hạn gửi đòi 09/12: 67.569.996 đ</strong><br/>Tổng Kho Nội Thất (Miền Bắc) — Hải Anh đã gửi sổ đối chiếu T10–T11 lúc 16:28.'
+        sub: 'Tổng Kho NT - M. Bắc (HĐ 3457 ngày 31/10 & HĐ 3660 ngày 17/11)',
+        tip: '<strong>Công nợ quá hạn M. Bắc: 67.569.996 đ</strong><br/>Tổng Kho Nội Thất — Hải Anh gửi sổ đối chiếu T10–T11 lúc 16:28.'
       }
     ];
 
@@ -598,11 +711,11 @@
 
     // 4. SLA Chart
     const slaBuckets = [
-      { label: 'Siêu nhanh (≤ 1 phút)', count: 5, color: '#1F6B38', list: 'Trung Phạm (24s), Mỹ Linh (29s), Luxvie (31s), Đông Sài Gòn (37s), Viết Vinh (37s)' },
-      { label: 'Nhanh (1 – 5 phút)', count: 8, color: '#2E6F40', list: 'Đăng Cường Phát (1,1p), Việt NT (1,6p), Đảm Thúy Như (1,8p), Đặt hàng Luxvie (2,2p), Tân Hưng Long (2,3p), QT.HOME (2,4p), Nguyên Thảo (2,8p), Đoàn Gia Phát (3,8p)' },
-      { label: 'Đạt chuẩn (5 – 15 phút)', count: 2, color: '#6AA84F', list: 'Tân Thịnh Phát (5,2p), Minh Anh House (10,4p)' },
-      { label: 'Chậm (> 15 phút)', count: 2, color: '#D9581A', list: 'Duy Phúc (18,6p), Trọng Tín (39,3p — khách nhắn 07:36 ngoài giờ)' },
-      { label: 'Chưa phản hồi trong ngày', count: 2, color: '#B8332A', list: 'Tân Hoài An (11:17 xin công nợ), Thành Viên (10:03 gửi UNC 9,53 tr)' }
+      { label: 'Siêu nhanh (≤ 1 phút)', count: 5, color: '#1F6B38', list: 'Trung Phạm [M.Nam] 24s, Mỹ Linh [M.Tây] 29s, Luxvie [M.Nam] 31s, Đông Sài Gòn [M.Nam] 37s, Viết Vinh [M.Nam] 37s' },
+      { label: 'Nhanh (1 – 5 phút)', count: 8, color: '#2E6F40', list: 'Đăng Cường Phát [M.Nam], Việt NT [M.Bắc], Đảm Thúy Như [M.Tây], Đặt hàng Luxvie [Chưa KV], Tân Hưng Long [Chưa KV], QT.HOME [M.Nam], Nguyên Thảo [M.Nam], Đoàn Gia Phát [M.Trung]' },
+      { label: 'Đạt chuẩn (5 – 15 phút)', count: 2, color: '#6AA84F', list: 'Tân Thịnh Phát [M.Nam] 5,2p, Minh Anh House [M.Nam] 10,4p' },
+      { label: 'Chậm (> 15 phút)', count: 2, color: '#D9581A', list: 'Duy Phúc [Chưa KV] 18,6p; Trọng Tín [M.Nam] 39,3p (07:36 ngoài giờ)' },
+      { label: 'Chưa phản hồi trong ngày', count: 2, color: '#B8332A', list: 'Tân Hoài An [M.Bắc] 11:17 xin công nợ; Thành Viên [M.Tây] 10:03 gửi UNC 9,53 tr' }
     ];
 
     (function renderSLA() {
@@ -630,43 +743,49 @@
       });
     })();
 
-    // 31 Dealers Data
+    // 31 Dealers Data with Region
     const dealers = [
-      { id: 1, name: 'BẠCH KHỞI (M.Nam)', cat: 'order', catLabel: 'Chốt đơn / PO', staff: 'Kiệt, Lan', msgs: 21, sla: 'RPB chủ động', slaOk: true, alert: true, summary: '4 PO tổng 303,29 tr (1 dự án 289,64 tr chờ cọc 40% + 3 PO lẻ 13,65 tr đã OK)', detail: 'Sáng 09:57–10:04 & 15:31 xuất 3 PO lẻ (265514: 4,84 tr; 265562: 3,63 tr; 265574: 5,18 tr — CN 30n, khách đã OK). Chiều 16:13 gửi ĐĐH dự án 103 sản phẩm trị giá 289.642.930 đ (cọc 40% = 115.857.172 đ, giao 30/12). Ngoài ra khách hỏi 4 ghế Fermino-02 (12–14 ngày) và giục 1 đơn cũ đang chờ linh kiện NCC.' },
-      { id: 2, name: 'ĐÔNG GIA (M.Nam)', cat: 'order', catLabel: 'Chốt đơn / PO', staff: 'Kiệt, Lan', msgs: 16, sla: 'RPB chủ động', slaOk: true, alert: true, summary: 'PO 40 ghế M1039 đen trị giá 66,20 tr — đang trình sếp duyệt cọc 26,48 tr', detail: '10:20 RPB gửi ĐĐH 40 ghế M1039 màu đen (giao 29/12, tổng 66.199.982 đ). Do PO đầu đổi từ 3 đợt sang 2 đợt nên khách yêu cầu sửa lại chuẩn cũ (40%–30%–CN 15n) để tránh rắc rối với kế toán. RPB gửi lại bản chuẩn lúc 10:51, khách báo "để chị trình sếp nha".' },
-      { id: 3, name: 'PHI TUẤN (M.Nam)', cat: 'order', catLabel: 'Chốt đơn / PO', staff: 'Nghĩa, Lan', msgs: 21, sla: 'RPB chủ động', slaOk: true, alert: true, summary: 'Chốt PO 265552 (16 ghế M1016-02: 14,86 tr) + giục pen bảo hành + hỏi 8 ghế M1103F', detail: '08:55 xuất PO 265552 (16 ghế M1016-02 đen, giao 19/12, CN 15n, 14.863.997 đ), khách xác nhận đúng. 10:39 khách giục pen thay thế ("ngày nào khách cũng hỏi"), Nghĩa hẹn thứ 6 mang qua. 16:03 khách hỏi thêm 8 ghế M1103F màu đen (5–7 ngày) và tên xuất hóa đơn VAT.' },
-      { id: 4, name: 'HỒNG NAM (M.Nam)', cat: 'order', catLabel: 'Chốt đơn / PO', staff: 'Kiệt, Lan', msgs: 2, sla: 'RPB chủ động', slaOk: true, alert: false, summary: 'Xuất ĐĐH 4 sofa SB-01 + 1 ghế Arbon (tặng 2 đôn) trị giá 14,67 tr', detail: '09:10 RPB gửi ĐĐH đại lý giao 288 Ngô Gia Tự, Q.10, ngày giao 23/12/2026, công nợ 15 ngày, tổng có VAT 14.672.000 đ.' },
-      { id: 5, name: 'HOÀNG PHÁT (M.Nam)', cat: 'order', catLabel: 'Chốt đơn / PO', staff: 'Kiệt, Lan', msgs: 16, sla: 'RPB chủ động', slaOk: true, alert: false, summary: 'Chốt PO 265565 (6 ghế M1101 T-01: 8,30 tr, giao 28/12) + hỏi thêm mẫu chiều', detail: '11:01 Trâm báo tạm hết LK nên giao 26–28/12, khách chốt OK tiến độ lúc 11:20 và nhận PO 265565 (8.298.003 đ, CN 7n, đóng kiện không lắp). Chiều 17:09 khách gửi mô tả hỏi nhận diện mẫu ghế khác, Kiệt phản hồi xin ảnh chụp thực tế.' },
-      { id: 6, name: 'TÂN THỊNH PHÁT (M.Nam)', cat: 'order', catLabel: 'Chốt đơn / PO', staff: 'Kiệt, Lan', msgs: 12, sla: '5,2 phút', slaOk: true, alert: false, summary: 'Chốt nhanh PO 265577 (1 ghế M1101_D04 sẵn kho: 1,46 tr, giao 11/12)', detail: '14:31 khách hỏi stock 1 ghế, RPB báo có sẵn lúc 14:37 và khách chốt ngay trong 30 giây. 16:59 xuất PO 265577 (pháp nhân Nội thất Thuận Thuận Hòa, 1.455.200 đ gồm 15k ship, CN 7n). Trâm đồng thời nhắc ký gửi lại hợp đồng đại lý.' },
-      { id: 7, name: 'DUY PHÚC HÒA PHÁT (ĐN)', cat: 'order', catLabel: 'Chốt đơn / PO', staff: 'Nghĩa, Liên, Hoan', msgs: 18, sla: '18,6 phút', slaOk: false, alert: true, summary: 'Thu UNC 11,06 tr + đặt mới 19 ghế (12 M1110D kẹt khung đen + 7 ghế thêm)', detail: '10:36 khách gửi UNC ACB #4479 thanh toán 11.064.012 đ (Nghĩa cảm ơn 10:47). Khách đặt 12 ghế M1110D-01 chân nhựa nhưng đang thiếu khung nhựa đen — Hoan đề nghị đổi khung xám nhưng khách từ chối vì sếp đã duyệt full đen; 14:57 đặt thêm 7 ghế (1 TP lưng cao + 6 lưng trung đen), Hoan đã báo lên đơn.' },
-      { id: 8, name: 'ĐẢM THÚY NHƯ (M.Tây)', cat: 'order', catLabel: 'Chốt đơn / PO', staff: 'Liên, Tâm', msgs: 22, sla: '1,8 phút', slaOk: true, alert: true, summary: 'Chốt 3 sofa bed (1 màu đánh dấu + 2 đỏ, 7 ngày) — NV nhắn nhầm 4 tin nội bộ', detail: '11:58 khách đặt 1 sofa bed màu đánh dấu, sau đó đặt thêm 2 cái đỏ = tổng 3 cái (tiến độ 7 ngày, Tâm & RPB xác nhận OK lúc 12:41, chưa xuất PO giá). Lưu ý sự cố tác nghiệp: lúc 12:00 Dương Tâm gửi nhầm 4 tin nhắn nội bộ vào nhóm khách rồi thu hồi.' },
-      { id: 9, name: 'ĐÔNG SÀI GÒN (M.Nam)', cat: 'consult', catLabel: 'Tư vấn & Báo giá', staff: 'Nghĩa, Lan', msgs: 10, sla: '0,6 phút', slaOk: true, alert: false, summary: 'Cơ hội dự án 226 ghế (4 mã) — Nghĩa báo 30–35 ngày & gửi kích thước nhanh', detail: '11:29 khách hỏi 76 ghế M1102D-01 + 3 M1106D-01 + 65 M1086-01 + 82 M1092-02 = 226 ghế. Nghĩa đáp sau 37 giây (tiến độ 30–35 ngày) và gửi đủ ảnh thông số kích thước cả 4 mẫu trong vòng 17 phút.' },
-      { id: 10, name: 'ĐĂNG CƯỜNG PHÁT (M.Nam)', cat: 'consult', catLabel: 'Tư vấn & Báo giá', staff: 'Kiệt, Lan, Hoan', msgs: 24, sla: '1,1 phút', slaOk: true, alert: false, summary: 'Cơ hội 40 ghế dự án cần 19/12 — Hoan chốt kịp nếu đặt trong hôm nay', detail: '09:11 khách xin bảng màu vải/si, Kiệt gửi đầy đủ 12 ảnh + PDF BLOOM-LEO sau 1 phút. 10:50 khách gửi bảng 40 ghế (16+18+3 da xanh lena20 + 3 lưới đen) hỏi tiến độ vì khách cần ngày 19/12; Hoan xác nhận 12:02 nếu chốt hôm nay thì 18–19/12 giao kịp.' },
-      { id: 11, name: 'TÂN HƯNG LONG (M.Tây)', cat: 'consult', catLabel: 'Tư vấn & Báo giá', staff: 'Liên, Tâm', msgs: 30, sla: '2,3 phút', slaOk: true, alert: false, summary: 'Tư vấn ghế trưởng/phó phòng tầm 2tr ngoài — Tâm gửi 18 ảnh mẫu rất nhanh', detail: '14:52 khách hỏi mẫu ghế trưởng/phó phòng (da & lưới), ngân sách ngoài 2 triệu. Dương Tâm tương tác liên tục trong 14 phút, gửi 18 ảnh mẫu và xác nhận giá báo đại lý đã bao gồm VAT.' },
-      { id: 12, name: 'ĐẬM ĐÀ (M.Tây)', cat: 'consult', catLabel: 'Tư vấn & Báo giá', staff: 'Liên, Tâm', msgs: 19, sla: 'RPB chủ động', slaOk: true, alert: true, summary: 'Cần gấp 2 băng chờ 4 ghế phòng mạch — báo check kho từ 10:48 chưa trả lời lại', detail: '09:57 Duẫn kết nối Tâm tư vấn chị Hà 4 băng chờ bệnh viện; Tâm gửi ảnh & giá rất nhanh lúc 10:04. Lúc 10:36 khách báo cần gấp 02 băng 4 ghế liền để kiểm tra phòng mạch, Tâm nhắn "nhờ kho kiểm tra" lúc 10:48 nhưng đến cuối ngày chưa thấy cập nhật kết quả.' },
-      { id: 13, name: 'MINH ANH HOUSE (M.Nam)', cat: 'consult', catLabel: 'Tư vấn & Báo giá', staff: 'Kiệt, Lan', msgs: 13, sla: '10,4 phút', slaOk: true, alert: true, summary: 'Khách cũ mua lại 4 ghế Nester 01 — hết LK phải chờ nhập 40–45 ngày', detail: '14:11 khách gửi 4 ảnh hỏi mua 4 ghế Nester 01 cho khách cũ mua bổ sung. RPB báo hết linh kiện, nếu đặt phải chờ nhập 40–45 ngày làm việc (rủi ro cao khách chuyển nhà cung cấp khác).' },
-      { id: 14, name: 'WINCHAIR (M.Nam)', cat: 'consult', catLabel: 'Tư vấn & Báo giá', staff: 'Nghĩa, Lan, Hoan', msgs: 10, sla: 'RPB chủ động', slaOk: true, alert: false, summary: 'Hết stock đơn 28 ghế (SX 12–15 ngày) — Hoan mượn 1 ghế mẫu xử lý trong 3 ngày', detail: '08:22 Nghĩa phản hồi đơn hỏi từ 08/12: không sẵn hàng, SX 12–15 ngày. 08:48 Hoan chủ động đề xuất làm trước 1 ghế mẫu trong 3 ngày và lúc 09:32 gửi ảnh mẫu sẵn để mượn đơn khác bán trước cho khách duyệt.' },
-      { id: 15, name: 'ĐOÀN GIA PHÁT (M.Trung)', cat: 'consult', catLabel: 'Tư vấn & Báo giá', staff: 'Liên, Hậu', msgs: 7, sla: '3,8 phút', slaOk: true, alert: false, summary: 'Hỏi ghế chân inox nhám & chọn màu da — Hậu gửi 2 bảng màu da chiều 16:06', detail: '11:47 khách hỏi tùy biến chân inox nhám & màu da; Hậu phản hồi 11:51 (tag tên) rồi 14:56 xác nhận nguyên bản chỉ dùng chân nhôm đúc bóng, đến 16:06 gửi đủ 2 bảng màu da cho khách chọn.' },
-      { id: 16, name: 'NGUYÊN THẢO (M.Nam)', cat: 'consult', catLabel: 'Tư vấn & Báo giá', staff: 'Kiệt, Lan', msgs: 3, sla: '2,8 phút', slaOk: true, alert: false, summary: 'Hỏi giá 1 mẫu ghế — Kiệt báo giá đại lý gồm VAT sau 2,8 phút', detail: '09:33 khách gửi ảnh hỏi giá, 09:35 Kiệt phản hồi ngay kèm ảnh báo giá đại lý đã có VAT.' },
-      { id: 17, name: 'TRUNG PHẠM (M.Nam)', cat: 'issue', catLabel: 'Giao trễ & Bảo hành', staff: 'Kiệt, Liên, Hoan', msgs: 23, sla: '0,4 phút', slaOk: true, alert: true, summary: 'KHẨN! Trễ nửa tháng (M1102 chờ LK + 2 ghế 1033), khách căng thẳng, chưa seen cuối ngày', detail: '10:56 khách giục đơn cho khách nước ngoài đã nửa tháng chưa xong; Kiệt báo cuối tuần hoàn thành thứ 2 giao, sau đó phát sinh hiểu nhầm đơn cũ từ ngày 4 vs đơn mới & 2 ghế 1033. Khách nhắn "có vẻ em áp lực quá thì phải". 17:23 Kiệt báo M1102 đang đợi LK về, 17:53 hẹn mai check lại.' },
-      { id: 18, name: 'QT.HOME (M.Nam)', cat: 'issue', catLabel: 'Giao trễ & Bảo hành', staff: 'Kiệt, Lan', msgs: 6, sla: '2,4 phút', slaOk: true, alert: true, summary: 'KHẨN! Trễ hẹn 7 ngày ("khách không có ghế ngồi"), hỏi ngày giao chưa trả lời', detail: '10:24 khách hỏi có ghế chưa; 11:26 Kiệt báo LK nhà cung cấp giao trễ nên tiến độ chậm. 11:27 khách hỏi thẳng "vậy là khoảng khi nào có hàng ạ, khách em bữa báo 7 ngày họ k có ghế ngồi làm việc" nhưng cả buổi chiều chưa có phản hồi chốt ngày.' },
-      { id: 19, name: 'TRỌNG TÍN (M.Nam)', cat: 'issue', catLabel: 'Giao trễ & Bảo hành', staff: 'Liên, Hoan', msgs: 10, sla: '39,3 phút', slaOk: false, alert: true, summary: 'Giao trước M1103F; mẫu còn lại vướng linh kiện, khách than "hàng lâu quá"', detail: '07:36 khách nhắn hỏi giao hàng (ngoài giờ); 08:15 RPB báo giao trước ghế M1103F kèm 2 ảnh. 09:13 khách tiếp tục hỏi thời gian giao mẫu đang cần ("hàng lâu quá luôn á"), Hoan báo 09:26 bị vướng linh kiện nên hơi lâu nhưng chưa chốt được ngày.' },
-      { id: 20, name: 'VIẾT VINH - HIFUWA (M.Nam)', cat: 'issue', catLabel: 'Giao trễ & Bảo hành', staff: 'Nghĩa, Lan', msgs: 2, sla: '0,6 phút', slaOk: true, alert: true, summary: 'Hỏi hàng lúc 08:57 — Nghĩa báo check nhà máy nhưng hết ngày chưa báo lại', detail: '08:57 khách nhắn "Có hàng chưa, giao e nha anh", 08:58 Nghĩa trả lời để check nhà máy rồi báo lại, nhưng suốt cả ngày không có tin nhắn cập nhật lịch giao.' },
-      { id: 21, name: 'MỸ LINH (M.Tây)', cat: 'issue', catLabel: 'Giao trễ & Bảo hành', staff: 'Liên, Tâm', msgs: 4, sla: '0,5 phút', slaOk: true, alert: false, summary: 'Hỏi gửi hàng chưa — Tâm báo chờ ghép chuyến cho đỡ tốn phí vận chuyển', detail: '08:33 khách hỏi hôm nay gửi hàng chưa; 08:33 Dương Tâm trả lời ngay trong 29 giây: chưa gửi, đang chờ chuyến giao ra để tiết kiệm phí cho khách.' },
-      { id: 22, name: 'HỢP PHÁT (M.Nam)', cat: 'issue', catLabel: 'Giao trễ & Bảo hành', staff: 'Kiệt, Lan', msgs: 6, sla: 'RPB chủ động', slaOk: true, alert: false, summary: 'Chốt kỹ thuật qua vệ sinh bảo hành sáng 10/12 — xử lý đúng hẹn 08:17', detail: 'Tiếp nối ca bảo hành 08/12: RPB chủ động nhắn 08:11 chốt sáng mai (10/12) kỹ thuật qua xử lý vệ sinh ghế tại công trình, nếu vẫn bám sẽ có phương án tiếp theo (đúng lịch nhắc hẹn 08:17).' },
-      { id: 23, name: 'THÀNH VIÊN (M.Tây)', cat: 'ops', catLabel: 'Thu nợ & Hậu cần', staff: 'Liên, Tâm', msgs: 2, sla: 'Chưa reply', slaOk: false, alert: true, summary: 'Gửi UNC 9,53 tr lúc 10:03 (kèm ảnh cọc cũ 28/11) — chưa ai xác nhận', detail: '10:03 khách gửi 2 ảnh VCB DigiBiz: ảnh 1 là chuyển khoản ngày 09/12/2026 số tiền 9.529.560 đ (Ref INPLIBFTGLR1JTM4 — tính vào thực thu hôm nay), ảnh 2 là cọc cũ 28/11/2026 (9.529.560 đ). Suốt ngày chưa thấy NV/kế toán xác nhận đã nhận tiền.' },
-      { id: 24, name: 'TỔNG KHO NT (M.Bắc)', cat: 'ops', catLabel: 'Thu nợ & Hậu cần', staff: 'Hiệp Thái, Tuấn', msgs: 3, sla: 'RPB chủ động', slaOk: true, alert: true, summary: 'Hải Anh gửi sổ đối chiếu đòi công nợ T10–T11 còn tồn 67,57 tr', detail: '16:28 Triệu Hải Anh gửi Sổ chi tiết phải thu T10–T11 thể hiện dư cuối kỳ 67.569.996 đ (gồm HĐ 3457 ngày 31/10 & HĐ 3660 ngày 17/11, điều khoản CN 15 ngày — đã quá hạn) đề nghị thanh toán sớm.' },
-      { id: 25, name: 'TÂN HOÀI AN (M.Bắc)', cat: 'ops', catLabel: 'Thu nợ & Hậu cần', staff: 'Hiệp Thái, Tuấn', msgs: 1, sla: 'Chưa reply', slaOk: false, alert: true, summary: '11:17 khách xin kết xuất công nợ từ đầu năm để đối chiếu — chưa ai phản hồi', detail: '11:17 Thảo Nguyên nhắn nhờ kết xuất bảng công nợ từ đầu năm đến nay để đối chiếu khớp số liệu, nhưng đến cuối ngày chưa có nhân viên nào phản hồi trong nhóm.' },
-      { id: 26, name: 'LUXVIE (M.Nam)', cat: 'ops', catLabel: 'Thu nợ & Hậu cần', staff: 'Nghĩa, Lan', msgs: 10, sla: '0,5 phút', slaOk: true, alert: false, summary: 'Hỏi stock đen (31s: còn), dán bill đi An Giang & giao xong Lalamove lúc 14:31', detail: '08:08 hỏi ghế đen sẵn kho → Nghĩa đáp "còn e" sau 31 giây. 09:40 gửi PDF bill đi An Giang nhờ dán lên kiện. 13:56 gửi link Lalamove và 14:31 RPB chụp ảnh bàn giao hoàn tất cho tài xế.' },
-      { id: 27, name: 'Đặt hàng LUXVIE - RPB', cat: 'ops', catLabel: 'Thu nợ & Hậu cần', staff: 'Nghĩa, Lan', msgs: 4, sla: '2,2 phút', slaOk: true, alert: false, summary: 'Nhóm mới tham gia 16:16 — khách yêu cầu xuất hóa đơn bàn ghế đã giao', detail: 'Trâm thêm tài khoản RPB vào nhóm lúc 16:16. 16:45 khách đề nghị xuất hóa đơn cho bàn và ghế đã giao trong ngày; 16:47 RPB xác nhận xử lý.' },
-      { id: 28, name: '179.ĐN (M.Nam)', cat: 'ops', catLabel: 'Thu nợ & Hậu cần', staff: 'Nghĩa, Liên, Hoan', msgs: 9, sla: 'RPB chủ động', slaOk: true, alert: false, summary: 'Nhóm mới 15:06 — Trâm báo mai lấy ghế ở nhà máy, chốt bọc bìa carton kỹ', detail: '15:07 Trâm gửi 2 ảnh báo sáng mai khách vào nhà máy lấy ghế; 15:12 khách dặn đóng gói kỹ tránh rách do đi xa và RPB xác nhận sau 45 giây sẽ báo nhà máy quấn bìa carton.' },
-      { id: 29, name: 'KSH (M.Trung)', cat: 'ops', catLabel: 'Thu nợ & Hậu cần', staff: 'Liên, Hậu', msgs: 9, sla: 'RPB chủ động', slaOk: true, alert: false, summary: 'Hoàn thiện & gửi bản nháp CNXX + CNCL dự án Đà Nẵng (KSH-265293)', detail: 'Hậu chủ động nhắc nhận thông tin chủ đầu tư lúc 16:13; khách gửi địa chỉ Trường TC KT-KT Đà Nẵng lúc 16:57 và Hậu hoàn thiện gửi đủ 2 file Word CNXX & CNCL bản nháp lúc 17:36.' },
-      { id: 30, name: 'VIỆT NỘI THẤT (M.Bắc)', cat: 'ops', catLabel: 'Thu nợ & Hậu cần', staff: 'Hiệp Thái, Tuấn', msgs: 5, sla: '1,6 phút', slaOk: true, alert: false, summary: 'Cập nhật pháp nhân xuất hóa đơn sang Công ty Đa Lợi (MST 0101907041)', detail: '10:24 khách gửi thông tin Công ty TNHH TM & SX Đa Lợi đề nghị xuất hóa đơn từ đơn sau; Thái Hiệp xác nhận sau 1,6 phút và Hải Anh bổ sung hướng dẫn tra Code theo MST.' },
-      { id: 31, name: 'GIA PHONG (CH) (M.Trung)', cat: 'ops', catLabel: 'Thu nợ & Hậu cần', staff: 'Liên, Hậu', msgs: 1, sla: 'Tin xác nhận', slaOk: true, alert: false, summary: 'Khách nhắn xác nhận ngắn "ok a" lúc 11:10 (tiếp nối xử lý PO 08/12)', detail: 'Phạm Kim Thư nhắn "ok a" lúc 11:10 để xác nhận trao đổi tiếp nối từ ngày 08/12.' }
+      { id: 1, reg: 'Miền Nam', name: 'RPB - BẠCH KHỞI - M.Nam', cat: 'order', catLabel: 'Chốt đơn / PO', staff: 'Kiệt, Lan', msgs: 21, sla: 'RPB chủ động', slaOk: true, alert: true, summary: '4 PO tổng 303,29 tr (1 dự án 289,64 tr chờ cọc 40% + 3 PO lẻ 13,65 tr đã OK)', detail: 'Sáng 09:57–10:04 & 15:31 xuất 3 PO lẻ (265514: 4,84 tr; 265562: 3,63 tr; 265574: 5,18 tr — CN 30n, khách đã OK). Chiều 16:13 gửi ĐĐH dự án 103 sản phẩm trị giá 289.642.930 đ (cọc 40% = 115.857.172 đ, giao 30/12). Ngoài ra khách hỏi 4 ghế Fermino-02 và giục 1 đơn cũ đang chờ LK NCC.' },
+      { id: 2, reg: 'Miền Nam', name: 'RPB - ĐÔNG GIA - M.Nam', cat: 'order', catLabel: 'Chốt đơn / PO', staff: 'Kiệt, Lan', msgs: 16, sla: 'RPB chủ động', slaOk: true, alert: true, summary: 'PO 40 ghế M1039 đen trị giá 66,20 tr — đang trình sếp duyệt cọc 26,48 tr', detail: '10:20 RPB gửi ĐĐH 40 ghế M1039 đen (giao 29/12, tổng 66.199.982 đ). Do PO đầu đổi từ 3 đợt sang 2 đợt nên khách yêu cầu sửa lại chuẩn cũ (40%–30%–CN 15n). RPB gửi lại bản chuẩn 10:51, khách báo "để chị trình sếp nha".' },
+      { id: 3, reg: 'Miền Nam', name: 'RPB - PHI TUẤN - M. Nam', cat: 'order', catLabel: 'Chốt đơn / PO', staff: 'Nghĩa, Lan', msgs: 21, sla: 'RPB chủ động', slaOk: true, alert: true, summary: 'Chốt PO 265552 (16 ghế M1016-02: 14,86 tr) + giục pen bảo hành + hỏi 8 ghế M1103F', detail: '08:55 xuất PO 265552 (16 ghế M1016-02 đen, giao 19/12, CN 15n, 14.863.997 đ), khách xác nhận đúng. 10:39 giục pen thay thế ("ngày nào khách cũng hỏi"), Nghĩa hẹn T6 mang qua. 16:03 hỏi thêm 8 ghế M1103F đen.' },
+      { id: 4, reg: 'Miền Nam', name: 'RPB - HỒNG NAM - M.Nam', cat: 'order', catLabel: 'Chốt đơn / PO', staff: 'Kiệt, Lan', msgs: 2, sla: 'RPB chủ động', slaOk: true, alert: false, summary: 'Xuất ĐĐH 4 sofa SB-01 + 1 ghế Arbon (tặng 2 đôn) trị giá 14,67 tr', detail: '09:10 RPB gửi ĐĐH đại lý giao 288 Ngô Gia Tự, Q.10, ngày giao 23/12/2026, công nợ 15 ngày, tổng có VAT 14.672.000 đ.' },
+      { id: 5, reg: 'Miền Nam', name: 'RPB - HOÀNG PHÁT - M.Nam', cat: 'order', catLabel: 'Chốt đơn / PO', staff: 'Kiệt, Lan', msgs: 16, sla: 'RPB chủ động', slaOk: true, alert: false, summary: 'Chốt PO 265565 (6 ghế M1101 T-01: 8,30 tr, giao 28/12) + hỏi thêm mẫu chiều', detail: '11:01 Trâm báo tạm hết LK nên giao 26–28/12, khách chốt OK tiến độ 11:20 và nhận PO 265565 (8.298.003 đ, CN 7n, đóng kiện). Chiều 17:09 khách gửi mô tả hỏi nhận diện mẫu ghế khác.' },
+      { id: 6, reg: 'Miền Nam', name: 'RPB - TÂN THỊNH PHÁT - M.Nam', cat: 'order', catLabel: 'Chốt đơn / PO', staff: 'Kiệt, Lan', msgs: 12, sla: '5,2 phút', slaOk: true, alert: false, summary: 'Chốt nhanh PO 265577 (1 ghế M1101_D04 sẵn kho: 1,46 tr, giao 11/12)', detail: '14:31 khách hỏi stock 1 ghế, RPB báo có sẵn 14:37, khách chốt ngay. 16:59 xuất PO 265577 (Nội thất Thuận Thuận Hòa, 1.455.200 đ gồm 15k ship, CN 7n). Trâm nhắc ký gửi HĐĐL.' },
+      { id: 7, reg: 'Miền Nam', name: 'RPB - ĐÔNG SÀI GÒN - M. Nam', cat: 'consult', catLabel: 'Tư vấn & Báo giá', staff: 'Nghĩa, Lan', msgs: 10, sla: '0,6 phút', slaOk: true, alert: false, summary: 'Cơ hội dự án 226 ghế (4 mã) — Nghĩa báo 30–35 ngày & gửi kích thước nhanh', detail: '11:29 hỏi 76 ghế M1102D-01 + 3 M1106D-01 + 65 M1086-01 + 82 M1092-02 = 226 ghế. Nghĩa đáp 37 giây (30–35 ngày) và gửi đủ kích thước 4 mã trong 17 phút.' },
+      { id: 8, reg: 'Miền Nam', name: 'RPB - ĐĂNG CƯỜNG PHÁT - M.Nam', cat: 'consult', catLabel: 'Tư vấn & Báo giá', staff: 'Kiệt, Lan, Hoan', msgs: 24, sla: '1,1 phút', slaOk: true, alert: false, summary: 'Cơ hội 40 ghế dự án cần 19/12 — Hoan chốt kịp nếu đặt trong hôm nay', detail: '09:11 xin bảng màu vải/si, Kiệt gửi 12 ảnh + PDF BLOOM-LEO. 10:50 gửi bảng 40 ghế hỏi tiến độ cần 19/12; Hoan xác nhận 12:02 nếu chốt hôm nay thì 18–19/12 giao kịp.' },
+      { id: 9, reg: 'Miền Nam', name: 'RPB - MINH ANH HOUSE - M.Nam', cat: 'consult', catLabel: 'Tư vấn & Báo giá', staff: 'Kiệt, Lan', msgs: 13, sla: '10,4 phút', slaOk: true, alert: true, summary: 'Khách cũ mua lại 4 ghế Nester 01 — hết LK phải chờ nhập 40–45 ngày', detail: '14:11 khách hỏi mua 4 ghế Nester 01 cho khách cũ mua bổ sung. RPB báo hết linh kiện, chờ nhập 40–45 ngày làm việc.' },
+      { id: 10, reg: 'Miền Nam', name: 'RPB - WINCHAIR - M. Nam', cat: 'consult', catLabel: 'Tư vấn & Báo giá', staff: 'Nghĩa, Lan, Hoan', msgs: 10, sla: 'RPB chủ động', slaOk: true, alert: false, summary: 'Hết stock đơn 28 ghế (SX 12–15 ngày) — Hoan mượn 1 ghế mẫu xử lý 3 ngày', detail: '08:22 Nghĩa báo không sẵn hàng (SX 12–15 ngày). 08:48 Hoan chủ động đề xuất làm trước 1 ghế mẫu trong 3 ngày và mượn 1 ghế sẵn cho khách duyệt.' },
+      { id: 11, reg: 'Miền Nam', name: 'RPB - NGUYÊN THẢO - M.Nam', cat: 'consult', catLabel: 'Tư vấn & Báo giá', staff: 'Kiệt, Lan', msgs: 3, sla: '2,8 phút', slaOk: true, alert: false, summary: 'Hỏi giá 1 mẫu ghế — Kiệt báo giá đại lý gồm VAT sau 2,8 phút', detail: '09:33 khách gửi ảnh hỏi giá, 09:35 Kiệt phản hồi ngay kèm ảnh báo giá đại lý gồm VAT.' },
+      { id: 12, reg: 'Miền Nam', name: 'RPB - TRUNG PHẠM RPB - M. Nam', cat: 'issue', catLabel: 'Giao trễ & Bảo hành', staff: 'Kiệt, Liên, Hoan', msgs: 23, sla: '0,4 phút', slaOk: true, alert: true, summary: 'KHẨN! Trễ nửa tháng (M1102 chờ LK + 2 ghế 1033), khách căng thẳng, chưa seen cuối ngày', detail: '10:56 khách giục đơn cho khách nước ngoài đã nửa tháng chưa xong; phát sinh hiểu nhầm đơn cũ/đơn mới & 2 ghế 1033. Khách nhắn "có vẻ em áp lực quá thì phải". 17:53 Kiệt hẹn mai check lại.' },
+      { id: 13, reg: 'Miền Nam', name: 'RPB - QT.HOME - M.Nam', cat: 'issue', catLabel: 'Giao trễ & Bảo hành', staff: 'Kiệt, Lan', msgs: 6, sla: '2,4 phút', slaOk: true, alert: true, summary: 'KHẨN! Trễ hẹn 7 ngày ("khách không có ghế ngồi"), hỏi ngày giao chưa trả lời', detail: '10:24 hỏi có ghế chưa; 11:26 Kiệt báo LK NCC giao trễ. 11:27 khách hỏi thẳng "khoảng khi nào có hàng ạ, khách k có ghế ngồi làm việc" nhưng cả chiều chưa trả lời.' },
+      { id: 14, reg: 'Miền Nam', name: 'RPB - TRỌNG TÍN - M. Nam', cat: 'issue', catLabel: 'Giao trễ & Bảo hành', staff: 'Liên, Hoan', msgs: 10, sla: '39,3 phút', slaOk: false, alert: true, summary: 'Giao trước M1103F; mẫu còn lại vướng linh kiện, khách than "hàng lâu quá"', detail: '07:36 hỏi giao hàng (ngoài giờ); 08:15 giao trước M1103F. 09:13 khách giục mẫu còn lại "hàng lâu quá luôn á", Hoan báo vướng LK chưa chốt ngày.' },
+      { id: 15, reg: 'Miền Nam', name: 'RPB - VIẾT VINH - M. Nam', cat: 'issue', catLabel: 'Giao trễ & Bảo hành', staff: 'Nghĩa, Lan', msgs: 2, sla: '0,6 phút', slaOk: true, alert: true, summary: 'Hỏi hàng 08:57 — Nghĩa báo check nhà máy nhưng hết ngày chưa báo lại', detail: '08:57 khách hỏi "Có hàng chưa, giao e nha anh", 08:58 Nghĩa báo check nhà máy rồi đến cuối ngày chưa cập nhật lịch.' },
+      { id: 16, reg: 'Miền Nam', name: 'RPB - HỢP PHÁT - M.Nam', cat: 'issue', catLabel: 'Giao trễ & Bảo hành', staff: 'Kiệt, Lan', msgs: 6, sla: 'RPB chủ động', slaOk: true, alert: false, summary: 'Chốt kỹ thuật qua vệ sinh bảo hành sáng 10/12 — xử lý đúng hẹn 08:17', detail: 'RPB chủ động nhắn 08:11 chốt sáng 10/12 kỹ thuật qua vệ sinh ghế tại công trình, đúng hẹn 08:17 từ tối 08/12.' },
+      { id: 17, reg: 'Miền Nam', name: 'RPB - LUXVIE - M. Nam', cat: 'ops', catLabel: 'Thu nợ & Hậu cần', staff: 'Nghĩa, Lan', msgs: 10, sla: '0,5 phút', slaOk: true, alert: false, summary: 'Hỏi stock đen (31s: còn), dán bill đi An Giang & giao xong Lalamove 14:31', detail: '08:08 hỏi ghế đen sẵn kho → Nghĩa đáp còn (31s). 09:40 gửi bill An Giang. 13:56 đặt Lalamove và 14:31 bàn giao xong.' },
+      { id: 18, reg: 'Miền Nam', name: 'RPB - 179.ĐN - M. Nam', cat: 'ops', catLabel: 'Thu nợ & Hậu cần', staff: 'Nghĩa, Liên, Hoan', msgs: 9, sla: 'RPB chủ động', slaOk: true, alert: false, summary: 'Nhóm mới 15:06 — Trâm báo mai lấy ghế tại nhà máy, chốt bọc bìa carton kỹ', detail: '15:07 Trâm báo sáng mai khách vào nhà máy lấy ghế; khách dặn đóng gói kỹ đi xa, RPB xác nhận sau 45s sẽ quấn bìa carton.' },
+      { id: 19, reg: 'Miền Tây', name: 'RPB - ĐẢM THÚY NHƯ - M. Tây', cat: 'order', catLabel: 'Chốt đơn / PO', staff: 'Liên, Tâm', msgs: 22, sla: '1,8 phút', slaOk: true, alert: true, summary: 'Chốt 3 sofa bed (1 màu đánh dấu + 2 đỏ, 7 ngày) — NV nhắn nhầm 4 tin nội bộ', detail: '11:58–12:41 khách chốt tổng 3 sofa bed (7 ngày, Tâm & RPB xác nhận OK, chưa xuất PO giá). Lúc 12:00 Tâm gửi nhầm 4 tin nội bộ vào nhóm rồi thu hồi.' },
+      { id: 20, reg: 'Miền Tây', name: 'RPB - ĐẬM ĐÀ - M. Tây', cat: 'consult', catLabel: 'Tư vấn & Báo giá', staff: 'Liên, Tâm', msgs: 19, sla: 'RPB chủ động', slaOk: true, alert: true, summary: 'Cần gấp 2 băng chờ 4 ghế phòng mạch — báo check kho từ 10:48 chưa trả lời lại', detail: '09:57 Duẫn kết nối Tâm báo giá băng chờ bệnh viện rất nhanh (10:04). 10:36 khách cần gấp 02 băng 4 ghế liền kiểm tra phòng mạch, 10:48 Tâm báo check kho nhưng hết ngày chưa trả lời lại.' },
+      { id: 21, reg: 'Miền Tây', name: 'RPB - THÀNH VIÊN - M. Tây', cat: 'ops', catLabel: 'Thu nợ & Hậu cần', staff: 'Liên, Tâm', msgs: 2, sla: 'Chưa reply', slaOk: false, alert: true, summary: 'Gửi UNC 9,53 tr lúc 10:03 (kèm ảnh cọc cũ 28/11) — chưa ai xác nhận', detail: '10:03 gửi 2 ảnh VCB DigiBiz: ảnh 1 ngày 09/12/2026 số tiền 9.529.560 đ (Ref INPLIBFTGLR1JTM4 — tính thực thu), ảnh 2 là cọc cũ 28/11 (9.529.560 đ). Chưa có NV xác nhận nhận tiền.' },
+      { id: 22, reg: 'Miền Tây', name: 'RPB - MỸ LINH - M. Tây', cat: 'issue', catLabel: 'Giao trễ & Bảo hành', staff: 'Liên, Tâm', msgs: 4, sla: '0,5 phút', slaOk: true, alert: false, summary: 'Hỏi gửi hàng chưa — Tâm báo chờ ghép chuyến cho đỡ tốn phí giao hàng', detail: '08:33 khách hỏi gửi hàng chưa; 08:33 Tâm đáp ngay (29s): đang chờ chuyến giao ra cho đỡ tốn phí.' },
+      { id: 23, reg: 'Miền Bắc', name: 'RPB - TỔNG KHO NT - M. Bắc', cat: 'ops', catLabel: 'Thu nợ & Hậu cần', staff: 'Hiệp Thái, Tuấn', msgs: 3, sla: 'RPB chủ động', slaOk: true, alert: true, summary: 'Hải Anh gửi sổ đối chiếu đòi công nợ T10–T11 còn tồn 67,57 tr', detail: '16:28 Triệu Hải Anh gửi Sổ chi tiết phải thu T10–T11 dư cuối kỳ 67.569.996 đ (HĐ 3457 ngày 31/10 & HĐ 3660 ngày 17/11, CN 15 ngày quá hạn) đề nghị thanh toán sớm.' },
+      { id: 24, reg: 'Miền Bắc', name: 'RPB-TÂN HOÀI AN-M.BẮC', cat: 'ops', catLabel: 'Thu nợ & Hậu cần', staff: 'Hiệp Thái, Tuấn', msgs: 1, sla: 'Chưa reply', slaOk: false, alert: true, summary: '11:17 khách xin kết xuất công nợ từ đầu năm để đối chiếu — chưa ai phản hồi', detail: '11:17 Thảo Nguyên nhờ kết xuất bảng công nợ từ đầu năm đến nay để đối chiếu khớp số liệu, đến cuối ngày chưa ai trả lời.' },
+      { id: 25, reg: 'Miền Bắc', name: 'RPB - VIỆT NỘI THẤT - M. Bắc', cat: 'ops', catLabel: 'Thu nợ & Hậu cần', staff: 'Hiệp Thái, Tuấn', msgs: 5, sla: '1,6 phút', slaOk: true, alert: false, summary: 'Cập nhật pháp nhân xuất hóa đơn sang Công ty Đa Lợi (MST 0101907041)', detail: '10:24 khách gửi thông tin Công ty TNHH TM & SX Đa Lợi để xuất hóa đơn từ đơn sau; Thái Hiệp xác nhận 1,6p & Hải Anh hướng dẫn lấy Code theo MST.' },
+      { id: 26, reg: 'Miền Trung', name: 'RPB - KSH - M. Trung', cat: 'ops', catLabel: 'Thu nợ & Hậu cần', staff: 'Liên, Hậu', msgs: 9, sla: 'RPB chủ động', slaOk: true, alert: false, summary: 'Hoàn thiện & gửi bản nháp CNXX + CNCL dự án Đà Nẵng (KSH-265293)', detail: 'Hậu chủ động nhắc nhận thông tin chủ đầu tư (Trường TC KT-KT Đà Nẵng) và hoàn thiện gửi đủ 2 file Word CNXX & CNCL bản nháp lúc 17:36.' },
+      { id: 27, reg: 'Miền Trung', name: 'RPB - ĐOÀN GIA PHÁT - M. Trung', cat: 'consult', catLabel: 'Tư vấn & Báo giá', staff: 'Liên, Hậu', msgs: 7, sla: '3,8 phút', slaOk: true, alert: false, summary: 'Hỏi ghế chân inox nhám & chọn màu da — Hậu gửi 2 bảng màu da chiều 16:06', detail: '11:47 hỏi tùy biến chân inox nhám & màu da; Hậu xác nhận chỉ dùng chân nhôm đúc bóng (14:56) và gửi đủ 2 bảng màu da (16:06).' },
+      { id: 28, reg: 'Miền Trung', name: 'RPB - GIA PHONG(CH) - M. Trung', cat: 'ops', catLabel: 'Thu nợ & Hậu cần', staff: 'Liên, Hậu', msgs: 1, sla: 'Tin xác nhận', slaOk: true, alert: false, summary: 'Khách nhắn xác nhận ngắn "ok a" lúc 11:10 (tiếp nối xử lý PO 08/12)', detail: 'Phạm Kim Thư nhắn "ok a" lúc 11:10 xác nhận tiếp nối trao đổi từ 08/12.' },
+      { id: 29, reg: 'Chưa gắn KV', name: 'RPB - DUY PHÚC HOÀ PHÁT.ĐN', cat: 'order', catLabel: 'Chốt đơn / PO', staff: 'Nghĩa, Liên, Hoan', msgs: 18, sla: '18,6 phút', slaOk: false, alert: true, summary: 'Thu UNC 11,06 tr + đặt mới 19 ghế (12 M1110D kẹt khung đen + 7 ghế thêm)', detail: '10:36 gửi UNC ACB #4479 thanh toán 11.064.012 đ (Nghĩa cảm ơn 10:47). Đặt 12 ghế M1110D-01 chân nhựa (thiếu khung đen, khách không chịu đổi khung xám) + đặt thêm 7 ghế. (Tên nhóm chưa có ký hiệu M. Nam)' },
+      { id: 30, reg: 'Chưa gắn KV', name: 'TÂN HƯNG LONG - THE MIA RPB', cat: 'consult', catLabel: 'Tư vấn & Báo giá', staff: 'Liên, Tâm', msgs: 30, sla: '2,3 phút', slaOk: true, alert: false, summary: 'Tư vấn ghế trưởng/phó phòng tầm 2tr ngoài — Tâm gửi 18 ảnh mẫu rất nhanh', detail: '14:52 hỏi mẫu ghế trưởng/phó phòng da & lưới ngoài 2tr; Dương Tâm gửi 18 ảnh mẫu và xác nhận giá đại lý gồm VAT. (Tên nhóm chưa có ký hiệu M. Tây)' },
+      { id: 31, reg: 'Chưa gắn KV', name: 'Đặt hàng LUXVIE- RPB', cat: 'ops', catLabel: 'Thu nợ & Hậu cần', staff: 'Nghĩa, Lan', msgs: 4, sla: '2,2 phút', slaOk: true, alert: false, summary: 'Nhóm mới tham gia 16:16 — khách yêu cầu xuất hóa đơn bàn ghế đã giao', detail: 'Trâm thêm RPB vào nhóm 16:16; 16:45 khách yêu cầu xuất hóa đơn bàn ghế đã giao, RPB xác nhận sau 2,2p. (Tên nhóm chưa có ký hiệu M. Nam)' }
     ];
 
+    let activeReg = 'all';
     let activeCat = 'all';
     const expanded = new Set();
+
+    function regBadge(reg) {
+      const cls = reg === 'Miền Nam' ? 'reg-nam' : reg === 'Miền Tây' ? 'reg-tay' : reg === 'Miền Bắc' ? 'reg-bac' : reg === 'Miền Trung' ? 'reg-trung' : 'reg-other';
+      return `<span class="text-[11px] font-bold px-2 py-0.5 rounded-full whitespace-nowrap ${cls}">${reg}</span>`;
+    }
 
     function catBadge(cat, label) {
       const cls = cat === 'order' ? 'rpb-badge-ord' : cat === 'consult' ? 'rpb-badge-info' : cat === 'issue' ? 'rpb-badge-risk' : 'rpb-badge-debt';
@@ -676,9 +795,10 @@
     function renderTable() {
       const q = document.getElementById('searchInput').value.trim().toLowerCase();
       const filtered = dealers.filter(d => {
+        const matchReg = activeReg === 'all' ? true : d.reg === activeReg;
         const matchCat = activeCat === 'all' ? true : activeCat === 'alert' ? d.alert : d.cat === activeCat;
-        const matchQ = !q || (d.name + ' ' + d.staff + ' ' + d.summary + ' ' + d.detail).toLowerCase().includes(q);
-        return matchCat && matchQ;
+        const matchQ = !q || (d.reg + ' ' + d.name + ' ' + d.staff + ' ' + d.summary + ' ' + d.detail).toLowerCase().includes(q);
+        return matchReg && matchCat && matchQ;
       });
 
       const tbody = document.getElementById('dealerTbody');
@@ -688,6 +808,7 @@
         return `
           <tr class="cursor-pointer hover:bg-[var(--content)]/70 transition ${d.alert ? 'bg-[#B8332A]/[0.03]' : ''}" onclick="toggleRow(${d.id})">
             <td class="py-2.5 px-3 font-mono text-xs text-[var(--muted-foreground)]">${d.id}</td>
+            <td class="py-2.5 px-3">${regBadge(d.reg)}</td>
             <td class="py-2.5 px-3 font-bold whitespace-nowrap">
               <span class="inline-block w-4 text-[var(--muted-foreground)]">${isOpen ? '▾' : '▸'}</span>
               ${d.name}
@@ -701,18 +822,29 @@
           </tr>
           ${isOpen ? `
           <tr class="bg-[var(--content)]">
-            <td colspan="7" class="px-5 py-3 text-xs leading-relaxed border-l-4 border-l-[#D9581A]">
-              <div class="font-bold text-[#B84A18] mb-1">Diễn biến chi tiết — ${d.name}</div>
+            <td colspan="8" class="px-5 py-3 text-xs leading-relaxed border-l-4 border-l-[#D9581A]">
+              <div class="font-bold text-[#B84A18] mb-1">Diễn biến chi tiết — ${d.name} (${d.reg})</div>
               <div class="text-[var(--foreground)]">${d.detail}</div>
             </td>
           </tr>` : ''}
         `;
       }).join('');
-      document.getElementById('tableCount').textContent = `Đang hiển thị ${filtered.length} / ${dealers.length} nhóm đại lý có tin nhắn thực tế ngày 09/12/2026.`;
+      document.getElementById('tableCount').textContent = `Đang hiển thị ${filtered.length} / ${dealers.length} nhóm đại lý (Khu vực: ${activeReg === 'all' ? 'Tất cả' : activeReg}).`;
     }
 
     function toggleRow(id) {
       if (expanded.has(id)) expanded.delete(id); else expanded.add(id);
+      renderTable();
+    }
+
+    function setRegion(reg) {
+      activeReg = reg;
+      document.querySelectorAll('#regionBar .reg-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.reg === reg);
+      });
+      document.querySelectorAll('#regionalCards .reg-card').forEach(card => {
+        card.classList.toggle('selected', card.dataset.reg === reg);
+      });
       renderTable();
     }
 
@@ -724,6 +856,16 @@
       renderTable();
     }
 
+    document.querySelectorAll('#regionBar .reg-btn').forEach(btn => {
+      btn.addEventListener('click', () => setRegion(btn.dataset.reg));
+    });
+    document.querySelectorAll('#regionalCards .reg-card').forEach(card => {
+      card.addEventListener('click', () => {
+        const target = card.dataset.reg === activeReg ? 'all' : card.dataset.reg;
+        setRegion(target);
+        document.getElementById('regionBar').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+    });
     document.querySelectorAll('#filterBar .tab-btn').forEach(btn => {
       btn.addEventListener('click', () => setCategory(btn.dataset.cat));
     });
