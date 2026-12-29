@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Báo Cáo Zalo Đại Lý RPB Theo Khu Vực — 29/12/2026</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    .rpb-banner {
+      background: linear-gradient(120deg, #2D150B 0%, #5B2914 52%, #B84A18 82%, #DE5F1E 100%);
+    }
+    .chart-tooltip {
+      position: fixed;
+      pointer-events: none;
+      z-index: 50;
+      opacity: 0;
+      transition: opacity 0.12s ease;
+      max-width: 280px;
+    }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-3 sm:p-5">
+  <div id="tooltip" class="chart-tooltip rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] shadow-lg px-3 py-2 text-xs"></div>
+
+  <div class="max-w-7xl mx-auto space-y-5">
+    <!-- HEADER -->
+    <header class="rpb-banner text-white rounded-xl p-4 sm:p-5 shadow-md flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div class="flex items-center gap-3.5">
+        <div class="bg-[#FFFDF9] rounded-lg px-2.5 py-1.5 border border-[#F2D2B8] shrink-0">
+          <svg width="76" height="36" viewBox="0 0 110 56" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="rpbG" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#EB631E"/>
+                <stop offset="52%" stop-color="#B84B1B"/>
+                <stop offset="100%" stop-color="#5A2B18"/>
+              </linearGradient>
+            </defs>
+            <text x="55" y="36" text-anchor="middle" font-family="Arial Black, Segoe UI, sans-serif" font-weight="900" font-size="36" letter-spacing="-1.5" fill="url(#rpbG)">RPB</text>
+            <text x="55" y="51" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="12" fill="#6E3820">RỒNG PHƯƠNG BẮC</text>
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-base sm:text-xl font-extrabold tracking-tight leading-snug">BÁO CÁO CHI TIẾT BÁN HÀNG &amp; CSKH ZALO ĐẠI LÝ</h1>
+          <p class="text-xs text-[#FBE4D2] mt-0.5">Kênh 1: Rồng Phương Bắc (0912102105) • Dữ liệu chỉ đọc qua MCP <span class="font-mono">pancake-zalo-daily</span> • Tách 4 khu vực + Chưa gắn KV</p>
+        </div>
+      </div>
+      <div class="bg-white/15 border border-white/25 rounded-lg px-3.5 py-2 text-left sm:text-right shrink-0">
+        <div class="text-sm sm:text-base font-extrabold">29/12/2026</div>
+        <div class="text-xs text-[#FFE1C7]">Thứ Ba (00:00 – 17:00 GMT+7)</div>
+      </div>
+    </header>
+
+    <!-- 5 KPI TỔNG -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+      <div class="bg-[var(--card)] border border-[var(--border)] border-t-4 border-t-[#D9581A] rounded-xl p-3.5">
+        <div class="text-xs font-bold uppercase text-[var(--muted-foreground)]">Đại lý tương tác</div>
+        <div class="text-2xl font-extrabold text-[#D9581A] mt-1 tabular-nums">53 nhóm</div>
+        <div class="text-xs text-[var(--muted-foreground)] mt-1 leading-relaxed">
+          <b>31 nhóm</b> trao đổi nghiệp vụ • <b>22 nhóm</b> chỉ nhận thông báo VAT 10% (11:55). Đã loại 3 nhóm rời nhóm.
+        </div>
+      </div>
+      <div class="bg-[var(--card)] border border-[var(--border)] border-t-4 border-t-[#B84A18] rounded-xl p-3.5">
+        <div class="text-xs font-bold uppercase text-[var(--muted-foreground)]">Lưu lượng tin nhắn</div>
+        <div class="text-2xl font-extrabold text-[#B84A18] mt-1 tabular-nums">273 tin</div>
+        <div class="text-xs text-[var(--muted-foreground)] mt-1 leading-relaxed">
+          <b>110</b> tin KH • <b>126</b> tin NV/Page • <b>31</b> tin broadcast VAT • 6 sự kiện tạo/tham gia nhóm.
+        </div>
+      </div>
+      <div class="bg-[var(--card)] border border-[var(--border)] border-t-4 border-t-[#5B2914] rounded-xl p-3.5">
+        <div class="text-xs font-bold uppercase text-[var(--muted-foreground)]">Đơn chốt / Giá trị PO</div>
+        <div class="text-2xl font-extrabold text-[#D9581A] mt-1 tabular-nums">36,01 tr</div>
+        <div class="text-xs text-[var(--muted-foreground)] mt-1 leading-relaxed">
+          <b>5 PO có giá</b> (36.011.084 đ) + <b>3 đơn chờ PO</b> (13 ghế) • Kèm <b>2 HĐ xuất 375,13 tr</b> (ERGO, THP).
+        </div>
+      </div>
+      <div class="bg-[var(--card)] border border-[var(--border)] border-t-4 border-t-[#2E6F40] rounded-xl p-3.5">
+        <div class="text-xs font-bold uppercase text-[var(--muted-foreground)]">Thực thu (UNC)</div>
+        <div class="text-2xl font-extrabold text-[#2E6F40] mt-1 tabular-nums">7,51 tr</div>
+        <div class="text-xs text-[var(--muted-foreground)] mt-1 leading-relaxed">
+          <b>2 UNC xác minh:</b> Viết Vinh 5,58 tr (M.Nam) + Xuân Huy cọc 50% 1,93 tr (M.Bắc).
+        </div>
+      </div>
+      <div class="bg-[var(--card)] border border-[var(--border)] border-t-4 border-t-[#B8332A] rounded-xl p-3.5">
+        <div class="text-xs font-bold uppercase text-[var(--muted-foreground)]">Sự cố &amp; SLA ≤ 15p</div>
+        <div class="text-2xl font-extrabold text-[#B8332A] mt-1 tabular-nums">62,5% SLA</div>
+        <div class="text-xs text-[var(--muted-foreground)] mt-1 leading-relaxed">
+          15/24 ca đạt • 5 ca chậm (19–86p) • <b>4 ca chưa reply</b> • <b>3 Khẩn + 3 Lưu ý</b> cần xử lý.
+        </div>
+      </div>
+    </section>
+
+    <!-- TỔNG HỢP & SO SÁNH 4 KHU VỰC -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[var(--border)]">
+        <div>
+          <h2 class="text-sm sm:text-base font-extrabold">Tổng Hợp &amp; Biểu Đồ So Sánh 4 Khu Vực (+ Chưa Gắn KV)</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">Phân tách theo ký hiệu tên nhóm: <span class="font-semibold">M. Bắc • M. Trung • M. Nam • M. Tây</span> (nhóm <span class="font-mono">THANH NHẠN - RPB</span> chưa gắn KV)</p>
+        </div>
+        <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-[#D9581A]/15 text-[#D9581A]">Tổng 53 nhóm • 273 tin</span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+        <!-- Miền Nam -->
+        <div class="rounded-lg border border-[var(--border)] border-l-4 border-l-[#D9581A] p-3 space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold text-[#D9581A] uppercase">Miền Nam</span>
+            <span class="text-xs font-bold px-2 py-0.5 rounded bg-[#D9581A]/15 text-[#D9581A]">45 nhóm</span>
+          </div>
+          <div class="text-xs space-y-1 text-[var(--foreground)]">
+            <div>Tin nhắn: <b class="tabular-nums">177</b> (23 nghiệp vụ + 22 VAT)</div>
+            <div>Đơn/PO: <b>4 PO</b> (<b>32,16 tr</b>) + 2 đơn chờ giá</div>
+            <div>HĐ xuất: <b class="text-[#B84A18]">375,13 tr</b> • UNC: <b class="text-[#2E6F40]">5,58 tr</b></div>
+            <div class="text-[#B8332A] font-semibold">Sự cố: 3 ca chưa reply, bàn HN cập kênh, thiếu LK, trễ giao</div>
+          </div>
+        </div>
+        <!-- Miền Tây -->
+        <div class="rounded-lg border border-[var(--border)] border-l-4 border-l-[#2E6F40] p-3 space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold text-[#2E6F40] uppercase">Miền Tây</span>
+            <span class="text-xs font-bold px-2 py-0.5 rounded bg-[#2E6F40]/15 text-[#2E6F40]">3 nhóm</span>
+          </div>
+          <div class="text-xs space-y-1 text-[var(--foreground)]">
+            <div>Tin nhắn: <b class="tabular-nums">68</b> (Tân Hưng Phát 48 tin)</div>
+            <div>Đơn/PO: <b>0 PO mới</b> (đang báo giá lớn)</div>
+            <div>HĐ xuất: <b>0 đ</b> • UNC: <b>0 đ</b></div>
+            <div class="text-[#B8332A] font-semibold">Sự cố: Mỹ Linh vỡ chân nhựa/thiếu pen; Tân Hưng Long giục lịch</div>
+          </div>
+        </div>
+        <!-- Miền Trung -->
+        <div class="rounded-lg border border-[var(--border)] border-l-4 border-l-[#B45309] p-3 space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold text-[#B45309] uppercase">Miền Trung</span>
+            <span class="text-xs font-bold px-2 py-0.5 rounded bg-[#B45309]/15 text-[#B45309]">3 nhóm</span>
+          </div>
+          <div class="text-xs space-y-1 text-[var(--foreground)]">
+            <div>Tin nhắn: <b class="tabular-nums">19</b> (Thu Hiền, KSH, Phương Nguyên)</div>
+            <div>Đơn/PO: <b>0 PO</b> (Phương Nguyên xác nhận 6,29tr)</div>
+            <div>HĐ xuất: <b>0 đ</b> • UNC: <b>0 đ</b></div>
+            <div class="text-[#B45309] font-semibold">Lưu ý: KSH phản hồi chậm 68 phút (13:28 → 14:36)</div>
+          </div>
+        </div>
+        <!-- Miền Bắc -->
+        <div class="rounded-lg border border-[var(--border)] border-l-4 border-l-[#2563EB] p-3 space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold text-[#2563EB] uppercase">Miền Bắc</span>
+            <span class="text-xs font-bold px-2 py-0.5 rounded bg-[#2563EB]/15 text-[#2563EB]">1 nhóm</span>
+          </div>
+          <div class="text-xs space-y-1 text-[var(--foreground)]">
+            <div>Tin nhắn: <b class="tabular-nums">5</b> (Xuân Huy mới tạo 16:51)</div>
+            <div>Đơn/PO: <b>1 PO</b> (<b>3,86 tr</b> — BOSS II)</div>
+            <div>UNC cọc 50%: <b class="text-[#2E6F40]">1,93 tr</b> (TK cá nhân)</div>
+            <div class="text-[#B8332A] font-semibold">Lưu ý: Chưa reply xác nhận UNC; 3 nhóm rời nhóm</div>
+          </div>
+        </div>
+        <!-- Chưa gắn KV -->
+        <div class="rounded-lg border border-[var(--border)] border-l-4 border-l-[#64748B] p-3 space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold text-[var(--muted-foreground)] uppercase">Chưa gắn KV</span>
+            <span class="text-xs font-bold px-2 py-0.5 rounded bg-[#64748B]/15 text-[var(--muted-foreground)]">1 nhóm</span>
+          </div>
+          <div class="text-xs space-y-1 text-[var(--foreground)]">
+            <div>Tên nhóm: <b class="font-mono">THANH NHẠN - RPB</b></div>
+            <div>Tin nhắn: <b class="tabular-nums">4</b> • Chốt <b>2 ghế</b> giao 30/12</div>
+            <div>PO giá / UNC: <b>Chưa xuất PO giá</b></div>
+            <div class="text-[#B45309] font-semibold">Cần bổ sung ký hiệu <span class="font-mono">M. ...</span> vào tên nhóm</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Biểu đồ so sánh khu vực -->
+      <div id="regionChartWrap" class="pt-2 overflow-x-auto"></div>
+    </section>
+
+    <!-- 4 BIỂU ĐỒ TƯƠNG TÁC -->
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+      <!-- Chart 1: Lưu lượng theo giờ -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <div class="flex items-center justify-between gap-2 pb-2 border-b border-[var(--border)]">
+          <h3 class="text-sm font-extrabold">1. Lưu Lượng Tin Nhắn Theo Giờ (07:00 – 16:59)</h3>
+          <span class="text-xs font-semibold text-[#D9581A]">Hover để xem chi tiết</span>
+        </div>
+        <div id="hourlyChart" class="w-full overflow-x-auto"></div>
+        <p class="text-xs text-[var(--muted-foreground)]">Đỉnh 11:00 (79 tin) do gửi broadcast thông báo VAT 10% vào 31 nhóm Miền Nam; đỉnh tương tác nghiệp vụ thực vào khung 15:00 (55 tin) và 16:00 (41 tin).</p>
+      </div>
+
+      <!-- Chart 2: Phễu CSKH & Bán hàng -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <div class="flex items-center justify-between gap-2 pb-2 border-b border-[var(--border)]">
+          <h3 class="text-sm font-extrabold">2. Phễu Chuyển Đổi CSKH &amp; Bán Hàng (53 Nhóm)</h3>
+          <span class="text-xs font-semibold text-[#B84A18]">Tương tác → Chốt đơn → Thu tiền</span>
+        </div>
+        <div id="funnelChart" class="w-full overflow-x-auto"></div>
+        <p class="text-xs text-[var(--muted-foreground)]">31/53 nhóm phát sinh trao đổi nghiệp vụ thực; 8 nhóm phát sinh đơn đặt hàng mới (5 có PO giá + 3 chờ PO), 2 nhóm phát hành hóa đơn và 2 nhóm gửi UNC.</p>
+      </div>
+
+      <!-- Chart 3: Cơ cấu Doanh số PO, Hóa đơn & Thực thu -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <div class="flex items-center justify-between gap-2 pb-2 border-b border-[var(--border)]">
+          <h3 class="text-sm font-extrabold">3. Cơ Cấu Giá Trị PO Mới, Hóa Đơn &amp; Thực Thu UNC</h3>
+          <span class="text-xs font-semibold text-[#2E6F40]">Đơn vị: triệu VNĐ (đã VAT)</span>
+        </div>
+        <div id="revenueChart" class="w-full overflow-x-auto"></div>
+        <p class="text-xs text-[var(--muted-foreground)]">Tách bạch giữa <b>PO mới trong ngày (36,01 tr)</b>, <b>Hóa đơn GTGT phát hành hoàn tất đơn lớn (375,13 tr)</b> và <b>Tiền thực thu UNC (7,51 tr)</b>.</p>
+      </div>
+
+      <!-- Chart 4: Tốc độ phản hồi SLA -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <div class="flex items-center justify-between gap-2 pb-2 border-b border-[var(--border)]">
+          <h3 class="text-sm font-extrabold">4. Tốc Độ Phản Hồi SLA ≤ 15 Phút (24 Ca KH Hỏi Trước)</h3>
+          <span class="text-xs font-semibold text-[#B8332A]">Đạt 62,5% • Sót 4 ca</span>
+        </div>
+        <div id="slaChart" class="w-full overflow-x-auto"></div>
+        <p class="text-xs text-[var(--muted-foreground)]">15 ca phản hồi nhanh 0,3–13,5 phút; 5 ca trễ (19–86,2 phút); 4 ca chưa trả lời tính đến 17:00 (Winchair, Trung Phạm, Đặt hàng LUXVIE, Xuân Huy).</p>
+      </div>
+    </section>
+
+    <!-- BẢNG ĐỐI CHIẾU ĐƠN CHỐT / PO, HÓA ĐƠN & UNC -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[var(--border)]">
+        <div>
+          <h2 class="text-sm sm:text-base font-extrabold">Bảng Đối Chiếu Đơn Chốt / PO, Hóa Đơn Phát Hành &amp; Thực Thu UNC (29/12/2026)</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">Mọi số tiền đã được trích xuất trực tiếp từ file PDF/ảnh ĐĐH, Hóa đơn GTGT và Ủy nhiệm chi qua <span class="font-mono">download_attachment</span></p>
+        </div>
+        <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-[#2E6F40]/15 text-[#2E6F40]">5 PO có giá • 3 đơn chờ PO • 2 HĐ • 2 UNC</span>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs">
+          <thead>
+            <tr class="bg-[#4A2515] text-white">
+              <th class="p-2.5 rounded-tl-lg">Khu vực</th>
+              <th class="p-2.5">Phân loại</th>
+              <th class="p-2.5">Đại lý / Nhóm Zalo</th>
+              <th class="p-2.5">Chứng từ &amp; Nội dung xác minh</th>
+              <th class="p-2.5 text-right">Giá trị PO / HĐ</th>
+              <th class="p-2.5 text-right rounded-tr-lg">Thực thu UNC 29/12</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[var(--border)] tabular-nums">
+            <tr>
+              <td class="p-2.5"><span class="px-2 py-0.5 rounded font-bold bg-[#D9581A]/15 text-[#D9581A]">M. Nam</span></td>
+              <td class="p-2.5"><span class="px-2 py-0.5 rounded-full font-bold bg-[#FDEBD8] text-[#B84A18]">PO Chờ cọc</span></td>
+              <td class="p-2.5 font-semibold">RPB - NHẬT LIÊN PHƯƠNG</td>
+              <td class="p-2.5">ĐĐH 8 ghế Sofa (4 SB-01 + 4 SB-08) • giao 18/01/2027 (chờ cọc 50% &amp; SĐT nhận)</td>
+              <td class="p-2.5 text-right font-bold">24.297.777 đ</td>
+              <td class="p-2.5 text-right text-[#B45309] font-semibold">Chờ cọc 12,15 tr</td>
+            </tr>
+            <tr>
+              <td class="p-2.5"><span class="px-2 py-0.5 rounded font-bold bg-[#D9581A]/15 text-[#D9581A]">M. Nam</span></td>
+              <td class="p-2.5"><span class="px-2 py-0.5 rounded-full font-bold bg-[#FEF3C7] text-[#92400E]">PO Chờ duyệt</span></td>
+              <td class="p-2.5 font-semibold">RPB - THU TRÚC</td>
+              <td class="p-2.5">ĐĐH 3 ghế M1071-01 (PVC873) • giao chành 12/01/2027 (CN 30n, chờ ĐL xác nhận)</td>
+              <td class="p-2.5 text-right font-bold">4.550.700 đ</td>
+              <td class="p-2.5 text-right text-[var(--muted-foreground)]">0 đ (CN 30n)</td>
+            </tr>
+            <tr>
+              <td class="p-2.5"><span class="px-2 py-0.5 rounded font-bold bg-[#2563EB]/15 text-[#2563EB]">M. Bắc</span></td>
+              <td class="p-2.5"><span class="px-2 py-0.5 rounded-full font-bold bg-[#DCEFE1] text-[#1F6B38]">PO + UNC</span></td>
+              <td class="p-2.5 font-semibold">RPB - XUÂN HUY</td>
+              <td class="p-2.5">ĐĐH 265861: 1 ghế BOSS II HB-2421A (không VAT, giao 30/12) + UNC VCB cọc 50% (TK Le Mai Huong)</td>
+              <td class="p-2.5 text-right font-bold">3.856.000 đ</td>
+              <td class="p-2.5 text-right font-extrabold text-[#2E6F40]">1.928.000 đ</td>
+            </tr>
+            <tr>
+              <td class="p-2.5"><span class="px-2 py-0.5 rounded font-bold bg-[#D9581A]/15 text-[#D9581A]">M. Nam</span></td>
+              <td class="p-2.5"><span class="px-2 py-0.5 rounded-full font-bold bg-[#FDEBD8] text-[#B84A18]">PO Chốt</span></td>
+              <td class="p-2.5 font-semibold">RPB - VINH</td>
+              <td class="p-2.5">ĐĐH 1 ghế VP 1106F-D01 có gác chân + phí giao (CN 15n, đã xác nhận Ok lúc 11:42)</td>
+              <td class="p-2.5 text-right font-bold">1.920.200 đ</td>
+              <td class="p-2.5 text-right text-[var(--muted-foreground)]">0 đ (CN 15n)</td>
+            </tr>
+            <tr>
+              <td class="p-2.5"><span class="px-2 py-0.5 rounded font-bold bg-[#D9581A]/15 text-[#D9581A]">M. Nam</span></td>
+              <td class="p-2.5"><span class="px-2 py-0.5 rounded-full font-bold bg-[#FDEBD8] text-[#B84A18]">PO Chốt</span></td>
+              <td class="p-2.5 font-semibold">RPB - YCHI</td>
+              <td class="p-2.5">ĐĐH 1 ghế M1086-01 + phí giao • giao 12/01/2027 (CN 30n, đã chốt cho SX)</td>
+              <td class="p-2.5 text-right font-bold">1.386.407 đ</td>
+              <td class="p-2.5 text-right text-[var(--muted-foreground)]">0 đ (CN 30n)</td>
+            </tr>
+            <tr>
+              <td class="p-2.5"><span class="px-2 py-0.5 rounded font-bold bg-[#D9581A]/15 text-[#D9581A]">M. Nam</span></td>
+              <td class="p-2.5"><span class="px-2 py-0.5 rounded-full font-bold bg-[#FEF3C7] text-[#92400E]">Chờ PO giá</span></td>
+              <td class="p-2.5 font-semibold">Nguyễn Minh &amp; ĐH LUXVIE</td>
+              <td class="p-2.5">Nguyễn Minh chốt 2 ghế M1090-03 (TV14, TV18); Đặt hàng LUXVIE giục xuất sớm 9 ghế</td>
+              <td class="p-2.5 text-right italic text-[var(--muted-foreground)]">Chưa PO giá</td>
+              <td class="p-2.5 text-right text-[var(--muted-foreground)]">—</td>
+            </tr>
+            <tr>
+              <td class="p-2.5"><span class="px-2 py-0.5 rounded font-bold bg-[#64748B]/20 text-[var(--muted-foreground)]">Chưa KV</span></td>
+              <td class="p-2.5"><span class="px-2 py-0.5 rounded-full font-bold bg-[#FEF3C7] text-[#92400E]">Chờ PO giá</span></td>
+              <td class="p-2.5 font-semibold">THANH NHẠN - RPB</td>
+              <td class="p-2.5">Dương Tâm chốt 2 ghế hẹn giao hàng &amp; xuất hóa đơn ngày 30/12</td>
+              <td class="p-2.5 text-right italic text-[var(--muted-foreground)]">Chưa PO giá</td>
+              <td class="p-2.5 text-right text-[var(--muted-foreground)]">—</td>
+            </tr>
+            <tr class="bg-[#D9581A]/5">
+              <td class="p-2.5"><span class="px-2 py-0.5 rounded font-bold bg-[#D9581A]/15 text-[#D9581A]">M. Nam</span></td>
+              <td class="p-2.5"><span class="px-2 py-0.5 rounded-full font-bold bg-[#E0E7FF] text-[#1E40AF]">HĐ Xuất</span></td>
+              <td class="p-2.5 font-semibold">RPB -ERGO(TỈNH)</td>
+              <td class="p-2.5">HĐ GTGT 1C26TAA số 4183: <b>374 ghế M1102 D-01</b> (đã duyệt nháp &amp; phát hành)</td>
+              <td class="p-2.5 text-right font-extrabold text-[#1E40AF]">359.040.045 đ</td>
+              <td class="p-2.5 text-right text-[var(--muted-foreground)]">Theo CN HĐ</td>
+            </tr>
+            <tr class="bg-[#D9581A]/5">
+              <td class="p-2.5"><span class="px-2 py-0.5 rounded font-bold bg-[#D9581A]/15 text-[#D9581A]">M. Nam</span></td>
+              <td class="p-2.5"><span class="px-2 py-0.5 rounded-full font-bold bg-[#E0E7FF] text-[#1E40AF]">HĐ Xuất</span></td>
+              <td class="p-2.5 font-semibold">RPB - TÍN HẢI PHƯƠNG</td>
+              <td class="p-2.5">HĐ GTGT 1C26TAA số 4177: 5 ghế M1007-1 + 5 ghế M1108-01</td>
+              <td class="p-2.5 text-right font-extrabold text-[#1E40AF]">16.090.002 đ</td>
+              <td class="p-2.5 text-right text-[var(--muted-foreground)]">Theo CN HĐ</td>
+            </tr>
+            <tr class="bg-[#2E6F40]/10">
+              <td class="p-2.5"><span class="px-2 py-0.5 rounded font-bold bg-[#D9581A]/15 text-[#D9581A]">M. Nam</span></td>
+              <td class="p-2.5"><span class="px-2 py-0.5 rounded-full font-bold bg-[#DCEFE1] text-[#1F6B38]">UNC Công nợ</span></td>
+              <td class="p-2.5 font-semibold">RPB - VIẾT VINH</td>
+              <td class="p-2.5">UNC Sacombank FT26363YN0HL vào Eximbank RPB (TT HĐ 3755 &amp; đợt cuối HĐ 3392)</td>
+              <td class="p-2.5 text-right text-[var(--muted-foreground)]">—</td>
+              <td class="p-2.5 text-right font-extrabold text-[#2E6F40]">5.580.299 đ</td>
+            </tr>
+            <tr>
+              <td class="p-2.5"><span class="px-2 py-0.5 rounded font-bold bg-[#B45309]/15 text-[#B45309]">M. Trung</span></td>
+              <td class="p-2.5"><span class="px-2 py-0.5 rounded-full font-bold bg-[#FEF3C7] text-[#92400E]">Chốt công nợ</span></td>
+              <td class="p-2.5 font-semibold">RPB - PHƯƠNG NGUYÊN</td>
+              <td class="p-2.5">Kế toán Liên Nguyễn chốt số tiền thanh toán trước đúng 6.289.001 đ (chờ UNC)</td>
+              <td class="p-2.5 text-right text-[var(--muted-foreground)]">—</td>
+              <td class="p-2.5 text-right text-[#B45309] font-semibold">Chờ TT 6,29 tr</td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr class="bg-[#D9581A]/15 font-extrabold text-xs">
+              <td colspan="4" class="p-2.5">TỔNG XÁC MINH 29/12/2026 (5 PO mới: 36,01 tr • 2 Hóa đơn xuất: 375,13 tr • 2 UNC thực thu: 7,51 tr)</td>
+              <td class="p-2.5 text-right text-[#B84A18]">PO 36.011.084 đ<br/>HĐ 375.130.047 đ</td>
+              <td class="p-2.5 text-right text-[#2E6F40]">7.508.299 đ</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </section>
+
+    <!-- ĐÁNH GIÁ CHI TIẾT 6 CHẶNG QUY TRÌNH CSKH - BÁN HÀNG B2B -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[var(--border)]">
+        <h2 class="text-sm sm:text-base font-extrabold">Đánh Giá Chi Tiết 6 Chặng Quy Trình CSKH – Bán Hàng B2B</h2>
+        <span class="text-xs font-semibold text-[var(--muted-foreground)]">Chấm điểm vận hành thực tế theo dữ liệu hội thoại ngày 29/12</span>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
+        <div class="rounded-lg border border-[var(--border)] p-3 space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="font-extrabold text-[#D9581A]">1. Tiếp nhận &amp; SLA phản hồi</span>
+            <span class="px-2 py-0.5 rounded bg-[#FEF3C7] text-[#92400E] font-bold">62,5% Đạt</span>
+          </div>
+          <p class="text-[var(--muted-foreground)] leading-relaxed">
+            15/24 ca phản hồi dưới 15p (nhanh nhất 179.ĐN 0,3p; Nguyễn Minh 0,5p; Thu Hiền 0,9p). Tuy nhiên sót <b>4 ca chưa trả lời</b> (Winchair &gt;5h, Trung Phạm &gt;5h, ĐH LUXVIE &gt;3h, Xuân Huy 16:51) và 5 ca chậm 19–86p (YCHI phải nhắc 2 lần).
+          </p>
+        </div>
+        <div class="rounded-lg border border-[var(--border)] p-3 space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="font-extrabold text-[#2E6F40]">2. Tư vấn kỹ thuật &amp; Giá / VAT</span>
+            <span class="px-2 py-0.5 rounded bg-[#DCEFE1] text-[#1F6B38] font-bold">Tốt (8/10)</span>
+          </div>
+          <p class="text-[var(--muted-foreground)] leading-relaxed">
+            <b>Tân Hưng Phát (M.Tây)</b> là điểm sáng 48 tin: gửi full catalogue, báo +2% VAT 2027, đề xuất mã thay thế khi hết linh kiện. Toàn Miền Nam broadcast thông báo VAT 10% lúc 11:55, nhưng <b>Chính Phát</b> phản ứng vì không nhận được văn bản tăng giá đầu T11.
+          </p>
+        </div>
+        <div class="rounded-lg border border-[var(--border)] p-3 space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="font-extrabold text-[#B84A18]">3. Lên ĐĐH / PO &amp; Điều khoản</span>
+            <span class="px-2 py-0.5 rounded bg-[#FEF3C7] text-[#92400E] font-bold">Cần rà soát</span>
+          </div>
+          <p class="text-[var(--muted-foreground)] leading-relaxed">
+            Xuất được 5 PO rõ nét (36,01 tr). Tuy nhiên trên ĐĐH <b>Nhật Liên Phương</b> ô "Tổng số lượng" bị ghi nhầm là <b>1</b> (thực tế 8 sofa), còn 3 đơn (Nguyễn Minh 2 ghế, Thanh Nhàn 2 ghế, ĐH LUXVIE 9 ghế) chưa xuất ĐĐH/PO giá trong nhóm.
+          </p>
+        </div>
+        <div class="rounded-lg border border-[var(--border)] p-3 space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="font-extrabold text-[#B8332A]">4. Sản xuất &amp; Điều phối linh kiện</span>
+            <span class="px-2 py-0.5 rounded bg-[#FDE8E6] text-[#B8332A] font-bold">Điểm nghẽn</span>
+          </div>
+          <p class="text-[var(--muted-foreground)] leading-relaxed">
+            Thiếu linh kiện diện rộng ở kho HCM: <b>Hoàng Phát</b> (chờ cuối tuần về LK), <b>Nguyễn Minh</b> (M1090-03 hết LK đặt 12–15n), <b>Chính Phát</b> (M1102T chờ LK), <b>Bảo Minh Phát</b> (chờ hàng từ HN vào). <b>Đông Gia</b> trễ hẹn 29/12 dời sang 31/12.
+          </p>
+        </div>
+        <div class="rounded-lg border border-[var(--border)] p-3 space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="font-extrabold text-[#B8332A]">5. Giao vận, Lắp đặt &amp; Bảo hành</span>
+            <span class="px-2 py-0.5 rounded bg-[#FDE8E6] text-[#B8332A] font-bold">Báo động</span>
+          </div>
+          <p class="text-[var(--muted-foreground)] leading-relaxed">
+            <b>LUXVIE</b> tự điều Lalamove 1,5 tấn lấy hàng gọn lúc 11:30. Ngược lại: <b>Nguyễn Minh</b> bị giao bàn HN trễ + cập kênh + thiếu nút nhựa chân sắt + tài xế không có đồ sửa; <b>Mỹ Linh (M.Tây)</b> mất pen hơi &amp; vỡ chụp chân nhựa khi gửi lại.
+          </p>
+        </div>
+        <div class="rounded-lg border border-[var(--border)] p-3 space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="font-extrabold text-[#1E40AF]">6. Hóa đơn, UNC &amp; Đối soát</span>
+            <span class="px-2 py-0.5 rounded bg-[#DCEFE1] text-[#1F6B38] font-bold">Hiệu quả</span>
+          </div>
+          <p class="text-[var(--muted-foreground)] leading-relaxed">
+            Kế toán <b>Liên Nguyễn</b> xử lý chuẩn chỉnh: xuất nháp rồi phát hành HĐ 4183 (<b>ERGO 374 ghế = 359,04 tr</b>) &amp; HĐ 4177 (<b>Tín Hải Phương = 16,09 tr</b>), chốt công nợ Phương Nguyên. Cần trả lời ngay yêu cầu xuất HĐ T12 của <b>Hoàng Phát</b> &amp; <b>Tân Hưng Long</b>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- DANH SÁCH SỰ CỐ GẮN NHÃN KHU VỰC -->
+    <section class="bg-[var(--card)] border border-[var(--border)] border-l-4 border-l-[#B8332A] rounded-xl p-4 space-y-2.5">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--border)]">
+        <h2 class="text-sm sm:text-base font-extrabold text-[#B8332A]">Danh Sách Sự Cố &amp; Điểm Nghẽn Cần Xử Lý Ngay (Gắn Nhãn Khu Vực)</h2>
+        <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-[#B8332A]/15 text-[#B8332A]">3 Khẩn • 3 Lưu ý • 1 Chuẩn hóa</span>
+      </div>
+      <div class="space-y-2 text-xs">
+        <div class="p-2.5 rounded-lg bg-[#B8332A]/5 border border-[#B8332A]/20 flex flex-wrap items-baseline gap-2">
+          <span class="px-2 py-0.5 rounded bg-[#B8332A] text-white font-extrabold">KHẨN #1</span>
+          <span class="px-2 py-0.5 rounded bg-[#D9581A]/15 text-[#D9581A] font-bold">Miền Nam</span>
+          <div><b>3 nhóm bị bỏ sót phản hồi nhiều giờ + 1 nhóm mới:</b> <b>Winchair</b> (11:31 hỏi tiến độ 20 ghế), <b>Trung Phạm</b> (11:47 hỏi kịp hàng không), <b>Đặt hàng LUXVIE</b> (13:48 yêu cầu xuất sớm 9 cái) chưa ai trả lời cả chiều; <b>Xuân Huy (M.Bắc)</b> gửi ĐĐH + UNC cọc 1,93tr lúc 16:51 cần xác nhận ngay.</div>
+        </div>
+        <div class="p-2.5 rounded-lg bg-[#B8332A]/5 border border-[#B8332A]/20 flex flex-wrap items-baseline gap-2">
+          <span class="px-2 py-0.5 rounded bg-[#B8332A] text-white font-extrabold">KHẨN #2</span>
+          <span class="px-2 py-0.5 rounded bg-[#D9581A]/15 text-[#D9581A] font-bold">Miền Nam</span>
+          <div><b>Nguyễn Minh bức xúc trễ giao HN &amp; bàn lỗi cập kênh:</b> Giao trễ buổi sáng, chiều giao tới bàn bị cập kênh, chân sắt không có nút nhựa giảm trầy, tài xế báo chỉ giao không có đồ bắt. Mr Nghĩa đã nhận báo NM Hà Nội qua xử lý kỹ thuật + xuất biên bản/hóa đơn thanh toán.</div>
+        </div>
+        <div class="p-2.5 rounded-lg bg-[#B8332A]/5 border border-[#B8332A]/20 flex flex-wrap items-baseline gap-2">
+          <span class="px-2 py-0.5 rounded bg-[#B8332A] text-white font-extrabold">KHẨN #3</span>
+          <span class="px-2 py-0.5 rounded bg-[#2E6F40]/15 text-[#2E6F40] font-bold">Miền Tây</span>
+          <div><b>Mỹ Linh khiếu nại bảo hành thất lạc pen hơi &amp; bể chụp chân nhựa:</b> Nhà máy trả lại kiện chỉ có 2 chân mạ (thiếu pen hơi + thiếu chân nhựa mới, chụp chân bị vỡ nhựa). Khách gửi video mở kiện lúc 16:16 hỏi đích xác ngày gửi bù — chưa chốt ngày.</div>
+        </div>
+        <div class="p-2.5 rounded-lg bg-[#D9581A]/5 border border-[#D9581A]/20 flex flex-wrap items-baseline gap-2">
+          <span class="px-2 py-0.5 rounded bg-[#D9581A] text-white font-extrabold">LƯU Ý #4</span>
+          <span class="px-2 py-0.5 rounded bg-[#D9581A]/15 text-[#D9581A] font-bold">Miền Nam</span>
+          <div><b>Đứt gãy linh kiện &amp; trễ tiến độ (5 đại lý):</b> Hoàng Phát (cuối tuần LK mới về), Chính Phát (M1102T chờ LK &amp; thắc mắc không nhận văn bản tăng giá T11, câu hỏi 15:06 chưa trả lời), Bảo Minh Phát (chờ hàng HN), Bạch Khởi (cần gấp 2 sofa trong 7 ngày), Đông Gia (dời từ 29/12 sang sáng 31/12).</div>
+        </div>
+        <div class="p-2.5 rounded-lg bg-[#D9581A]/5 border border-[#D9581A]/20 flex flex-wrap items-baseline gap-2">
+          <span class="px-2 py-0.5 rounded bg-[#D9581A] text-white font-extrabold">LƯU Ý #5</span>
+          <span class="px-2 py-0.5 rounded bg-[#2E6F40]/15 text-[#2E6F40] font-bold">Miền Tây</span>
+          <span class="px-2 py-0.5 rounded bg-[#D9581A]/15 text-[#D9581A] font-bold">Miền Nam</span>
+          <div><b>Chốt lịch giao &amp; xuất hóa đơn cuối năm (tháng 12):</b> Tân Hưng Long ("quá trời bị la rồi", hẹn sáng 30/12 họp NM báo ngày giao + xuất HĐ); Hoàng Phát (15:53 xin xuất HĐ trong tháng 12 chưa có reply).</div>
+        </div>
+        <div class="p-2.5 rounded-lg bg-[#64748B]/10 border border-[var(--border)] flex flex-wrap items-baseline gap-2">
+          <span class="px-2 py-0.5 rounded bg-[#5B2914] text-white font-extrabold">VẬN HÀNH</span>
+          <span class="px-2 py-0.5 rounded bg-[#64748B]/20 text-[var(--foreground)] font-bold">Chưa gắn KV</span>
+          <span class="px-2 py-0.5 rounded bg-[#2563EB]/15 text-[#2563EB] font-bold">M. Bắc</span>
+          <div><b>Chuẩn hóa tên nhóm &amp; đối soát dòng tiền:</b> Nhóm <span class="font-mono font-bold">THANH NHẠN - RPB</span> chưa gắn ký hiệu <code>M. ...</code>; ĐĐH Nhật Liên Phương ghi nhầm tổng SL là 1 thay vì 8; Xuân Huy (M.Bắc) CK cọc vào TK cá nhân Le Mai Huong (không VAT) cần kế toán xác nhận; 3 nhóm M.Bắc (Sơn Lâm, Hoài Phong, Hưng 68) có người rời nhóm.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BẢNG TRA CỨU TOÀN BỘ 53 ĐẠI LÝ -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 pb-3 border-b border-[var(--border)]">
+        <div>
+          <h2 class="text-sm sm:text-base font-extrabold">Tra Cứu Toàn Bộ 53 Đại Lý Hoạt Động (29/12/2026)</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">Lọc theo <b>Khu vực</b>, <b>Trạng thái</b> hoặc tìm tên nhóm • Bấm vào dòng để xem diễn biến chi tiết trong ngày</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <select id="regionFilter" class="rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] px-2.5 py-1.5">
+            <option value="ALL">Tất cả Khu vực (53)</option>
+            <option value="Miền Nam">Miền Nam (45)</option>
+            <option value="Miền Tây">Miền Tây (3)</option>
+            <option value="Miền Trung">Miền Trung (3)</option>
+            <option value="Miền Bắc">Miền Bắc (1)</option>
+            <option value="Chưa gắn KV">Chưa gắn KV (1)</option>
+          </select>
+          <select id="statusFilter" class="rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] px-2.5 py-1.5">
+            <option value="ALL">Tất cả Trạng thái (53)</option>
+            <option value="Đơn chốt / PO">Đơn chốt / PO (7)</option>
+            <option value="Hóa đơn / UNC">Hóa đơn / UNC (4)</option>
+            <option value="Sự cố / Chưa reply">Sự cố / Chưa reply (9)</option>
+            <option value="Tư vấn / Điều vận">Tư vấn / Điều vận (10)</option>
+            <option value="Thông báo VAT 10%">Thông báo VAT 10% (23)</option>
+          </select>
+          <input id="searchInput" type="text" placeholder="Tìm tên đại lý..." class="rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] px-2.5 py-1.5 w-44" />
+        </div>
+      </div>
+
+      <div id="filterCount" class="text-xs font-semibold text-[var(--muted-foreground)]"></div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs">
+          <thead>
+            <tr class="bg-[#4A2515] text-white">
+              <th class="p-2.5 rounded-tl-lg">Khu vực</th>
+              <th class="p-2.5">Nhóm Zalo Đại lý</th>
+              <th class="p-2.5">Trạng thái</th>
+              <th class="p-2.5 text-center">Tin</th>
+              <th class="p-2.5 text-center">SLA đầu</th>
+              <th class="p-2.5">Tóm tắt nghiệp vụ chính</th>
+              <th class="p-2.5 text-center rounded-tr-lg">Chi tiết</th>
+            </tr>
+          </thead>
+          <tbody id="dealerTbody" class="divide-y divide-[var(--border)]"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="text-center text-xs text-[var(--muted-foreground)] py-2">
+      Báo cáo tự động lúc 17:00 (Asia/Ho_Chi_Minh) • Kênh 1 Rồng Phương Bắc (0912102105) • Dữ liệu xác minh qua MCP pancake-zalo-daily
+    </footer>
+  </div>
+
+  <script>
+    const tooltip = document.getElementById('tooltip');
+    function showTip(evt, html) {
+      tooltip.innerHTML = html;
+      tooltip.style.opacity = '1';
+      const pad = 12;
+      let x = evt.clientX + pad;
+      let y = evt.clientY + pad;
+      if (x + 290 > window.innerWidth) x = evt.clientX - 290;
+      if (y + 130 > window.innerHeight) y = evt.clientY - 120;
+      tooltip.style.left = x + 'px';
+      tooltip.style.top = y + 'px';
+    }
+    function hideTip() { tooltip.style.opacity = '0'; }
+
+    // 0. Region Comparison Chart (SVG)
+    (function renderRegionChart() {
+      const regions = [
+        { name: 'Miền Nam', groups: 45, active: 23, msgs: 177, po: 32.16, inv: 375.13, unc: 5.58, issues: 7, color: '#D9581A' },
+        { name: 'Miền Tây', groups: 3, active: 3, msgs: 68, po: 0, inv: 0, unc: 0, issues: 2, color: '#2E6F40' },
+        { name: 'Miền Trung', groups: 3, active: 3, msgs: 19, po: 0, inv: 0, unc: 0, issues: 1, color: '#B45309' },
+        { name: 'Miền Bắc', groups: 1, active: 1, msgs: 5, po: 3.86, inv: 0, unc: 1.93, issues: 1, color: '#2563EB' },
+        { name: 'Chưa gắn KV', groups: 1, active: 1, msgs: 4, po: 0, inv: 0, unc: 0, issues: 1, color: '#64748B' }
+      ];
+      const maxMsgs = 180;
+      let svg = `<svg viewBox="0 0 860 175" class="w-full min-w-[640px]" xmlns="http://www.w3.org/2000/svg">`;
+      svg += `<text x="0" y="16" font-size="12" font-weight="700" fill="currentColor">So sánh Số nhóm, Tin nhắn &amp; Giá trị PO/HĐ/UNC theo Khu vực</text>`;
+      regions.forEach((r, i) => {
+        const y = 32 + i * 28;
+        const w = Math.max(8, (r.msgs / maxMsgs) * 340);
+        const wGrp = Math.max(6, (r.groups / 45) * 140);
+        const tip = `<b>${r.name}</b><br/>Nhóm hoạt động: ${r.groups} (${r.active} nghiệp vụ)<br/>Tin nhắn: ${r.msgs}<br/>PO mới: ${r.po.toFixed(2)} tr | HĐ xuất: ${r.inv.toFixed(2)} tr | UNC: ${r.unc.toFixed(2)} tr`;
+        svg += `
+          <g class="cursor-pointer" onmousemove='showTip(event, ${JSON.stringify(tip)})' onmouseleave="hideTip()">
+            <text x="0" y="${y+14}" font-size="12" font-weight="700" fill="currentColor">${r.name}</text>
+            <rect x="105" y="${y+2}" width="140" height="16" rx="4" fill="currentColor" fill-opacity="0.08"/>
+            <rect x="105" y="${y+2}" width="${wGrp}" height="16" rx="4" fill="${r.color}" fill-opacity="0.75"/>
+            <text x="252" y="${y+14}" font-size="12" font-weight="700" fill="currentColor">${r.groups} nh</text>
+            <rect x="305" y="${y+2}" width="340" height="16" rx="4" fill="currentColor" fill-opacity="0.08"/>
+            <rect x="305" y="${y+2}" width="${w}" height="16" rx="4" fill="${r.color}"/>
+            <text x="${305 + w + 8}" y="${y+14}" font-size="12" font-weight="700" fill="currentColor">${r.msgs} tin ${r.po > 0 ? '• PO ' + r.po.toFixed(2) + 'tr' : ''} ${r.inv > 0 ? '• HĐ ' + r.inv.toFixed(1) + 'tr' : ''} ${r.unc > 0 ? '• UNC ' + r.unc.toFixed(2) + 'tr' : ''}</text>
+          </g>`;
+      });
+      svg += `</svg>`;
+      document.getElementById('regionChartWrap').innerHTML = svg;
+    })();
+
+    // 1. Hourly Chart
+    (function renderHourly() {
+      const hours = [
+        { h: '07:00', cust: 1, staff: 0, bc: 0 },
+        { h: '08:00', cust: 4, staff: 12, bc: 0 },
+        { h: '09:00', cust: 7, staff: 9, bc: 0 },
+        { h: '10:00', cust: 6, staff: 5, bc: 0 },
+        { h: '11:00', cust: 22, staff: 26, bc: 31 },
+        { h: '12:00', cust: 0, staff: 1, bc: 0 },
+        { h: '13:00', cust: 9, staff: 6, bc: 0 },
+        { h: '14:00', cust: 18, staff: 14, bc: 0 },
+        { h: '15:00', cust: 23, staff: 32, bc: 0 },
+        { h: '16:00', cust: 20, staff: 21, bc: 0 }
+      ];
+      const maxVal = 80;
+      const chartH = 140;
+      const baseY = 165;
+      let svg = `<svg viewBox="0 0 540 215" class="w-full min-w-[440px]" xmlns="http://www.w3.org/2000/svg">`;
+      [0, 20, 40, 60, 80].forEach(v => {
+        const y = baseY - (v / maxVal) * chartH;
+        svg += `<line x1="36" y1="${y}" x2="530" y2="${y}" stroke="currentColor" stroke-opacity="0.12" stroke-dasharray="3,3"/>`;
+        svg += `<text x="30" y="${y+4}" text-anchor="end" font-size="12" fill="currentColor" fill-opacity="0.65">${v}</text>`;
+      });
+      hours.forEach((d, idx) => {
+        const x = 46 + idx * 48;
+        const hCust = (d.cust / maxVal) * chartH;
+        const hStaff = (d.staff / maxVal) * chartH;
+        const hBc = (d.bc / maxVal) * chartH;
+        const total = d.cust + d.staff + d.bc;
+        const yCust = baseY - hCust;
+        const yStaff = yCust - hStaff;
+        const yBc = yStaff - hBc;
+        const tip = `<b>Khung ${d.h}</b><br/>Tổng: <b>${total} tin</b><br/>• Đại lý gửi: ${d.cust}<br/>• NV/Page trả lời: ${d.staff}<br/>• Broadcast VAT 10%: ${d.bc}`;
+        svg += `
+          <g class="cursor-pointer" onmousemove='showTip(event, ${JSON.stringify(tip)})' onmouseleave="hideTip()">
+            <rect x="${x-4}" y="20" width="38" height="${baseY-15}" fill="transparent"/>
+            ${hCust > 0 ? `<rect x="${x}" y="${yCust}" width="28" height="${hCust}" rx="2" fill="#D9581A"/>` : ''}
+            ${hStaff > 0 ? `<rect x="${x}" y="${yStaff}" width="28" height="${hStaff}" rx="2" fill="#5B2914"/>` : ''}
+            ${hBc > 0 ? `<rect x="${x}" y="${yBc}" width="28" height="${hBc}" rx="2" fill="#F59E0B"/>` : ''}
+            <text x="${x+14}" y="${yBc - 5}" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">${total}</text>
+            <text x="${x+14}" y="${baseY + 18}" text-anchor="middle" font-size="12" fill="currentColor">${d.h.slice(0,2)}h</text>
+          </g>`;
+      });
+      svg += `
+        <rect x="40" y="196" width="12" height="12" rx="2" fill="#D9581A"/><text x="57" y="206" font-size="12" fill="currentColor">Đại lý (110)</text>
+        <rect x="155" y="196" width="12" height="12" rx="2" fill="#5B2914"/><text x="172" y="206" font-size="12" fill="currentColor">NV/Page (126)</text>
+        <rect x="285" y="196" width="12" height="12" rx="2" fill="#F59E0B"/><text x="302" y="206" font-size="12" fill="currentColor">Broadcast VAT (31)</text>
+      `;
+      svg += `</svg>`;
+      document.getElementById('hourlyChart').innerHTML = svg;
+    })();
+
+    // 2. Funnel Chart
+    (function renderFunnel() {
+      const stages = [
+        { label: 'Tổng nhóm hoạt động', val: 53, pct: '100%', w: 310, color: '#5B2914', note: '45 M.Nam, 3 M.Tây, 3 M.Trung, 1 M.Bắc, 1 Chưa KV' },
+        { label: 'Nhóm trao đổi nghiệp vụ', val: 31, pct: '58,5%', w: 235, color: '#8C3B14', note: 'Loại 22 nhóm chỉ nhận ảnh thông báo VAT 10%' },
+        { label: 'Ca KH chủ động hỏi/yêu cầu', val: 24, pct: '45,3%', w: 195, color: '#D9581A', note: '15 Đạt SLA, 5 Chậm, 4 Chưa phản hồi' },
+        { label: 'Đơn mới (5 PO + 3 chờ PO)', val: 8, pct: '15,1%', w: 120, color: '#EB631E', note: 'Nhật Liên Phương, Thu Trúc, Xuân Huy, Vinh, YCHI, Nguyễn Minh, Thanh Nhàn, LUXVIE' },
+        { label: 'Xuất HĐ (2) &amp; UNC (2)', val: 4, pct: '7,5%', w: 80, color: '#2E6F40', note: 'HĐ ERGO 359,04tr + HĐ THP 16,09tr • UNC Viết Vinh 5,58tr + Xuân Huy 1,93tr' }
+      ];
+      let svg = `<svg viewBox="0 0 540 190" class="w-full min-w-[440px]" xmlns="http://www.w3.org/2000/svg">`;
+      stages.forEach((s, i) => {
+        const y = 10 + i * 36;
+        const tip = `<b>${s.label}</b>: ${s.val} nhóm (${s.pct})<br/>${s.note}`;
+        svg += `
+          <g class="cursor-pointer" onmousemove='showTip(event, ${JSON.stringify(tip)})' onmouseleave="hideTip()">
+            <text x="0" y="${y+19}" font-size="12" font-weight="600" fill="currentColor">${s.label}</text>
+            <rect x="200" y="${y+2}" width="315" height="24" rx="5" fill="currentColor" fill-opacity="0.07"/>
+            <rect x="200" y="${y+2}" width="${s.w}" height="24" rx="5" fill="${s.color}"/>
+            <text x="${208}" y="${y+18}" font-size="12" font-weight="700" fill="#FFFFFF">${s.val} nhóm (${s.pct})</text>
+          </g>`;
+      });
+      svg += `</svg>`;
+      document.getElementById('funnelChart').innerHTML = svg;
+    })();
+
+    // 3. Revenue & Cashflow Chart
+    (function renderRevenue() {
+      const items = [
+        { label: 'HĐ GTGT ERGO (374 ghế)', val: 359.04, color: '#1E40AF', tip: 'HĐ 4183 ngày 29/12/2026: 374 ghế M1102 D-01 = 359.040.045 đ (M. Nam)' },
+        { label: 'PO mới M. Nam (4 PO)', val: 32.16, color: '#D9581A', tip: 'Nhật Liên Phương 24,30tr + Thu Trúc 4,55tr + Vinh 1,92tr + YCHI 1,39tr = 32.155.084 đ' },
+        { label: 'HĐ GTGT Tín Hải Phương', val: 16.09, color: '#3B82F6', tip: 'HĐ 4177 ngày 29/12/2026: 5 M1007-1 + 5 M1108-01 = 16.090.002 đ (M. Nam)' },
+        { label: 'Chốt công nợ Phương Nguyên', val: 6.29, color: '#B45309', tip: 'Kế toán chốt số tiền TT trước 6.289.001 đ (M. Trung - chờ UNC)' },
+        { label: 'UNC Viết Vinh (M. Nam)', val: 5.58, color: '#2E6F40', tip: 'UNC Sacombank ngày 29/12 thanh toán HĐ 3755 & 3392 = 5.580.299 đ' },
+        { label: 'PO mới M. Bắc (Xuân Huy)', val: 3.86, color: '#2563EB', tip: 'ĐĐH 265861 ghế BOSS II = 3.856.000 đ (đã UNC cọc 50% = 1,93 tr)' }
+      ];
+      const maxVal = 360;
+      let svg = `<svg viewBox="0 0 540 198" class="w-full min-w-[440px]" xmlns="http://www.w3.org/2000/svg">`;
+      items.forEach((d, i) => {
+        const y = 8 + i * 31;
+        const w = Math.max(10, (d.val / maxVal) * 255);
+        svg += `
+          <g class="cursor-pointer" onmousemove='showTip(event, ${JSON.stringify(d.tip)})' onmouseleave="hideTip()">
+            <text x="0" y="${y+17}" font-size="12" font-weight="600" fill="currentColor">${d.label}</text>
+            <rect x="200" y="${y+2}" width="260" height="20" rx="4" fill="currentColor" fill-opacity="0.07"/>
+            <rect x="200" y="${y+2}" width="${w}" height="20" rx="4" fill="${d.color}"/>
+            <text x="${200 + w + 8}" y="${y+17}" font-size="12" font-weight="800" fill="currentColor">${d.val.toFixed(2)} tr</text>
+          </g>`;
+      });
+      svg += `</svg>`;
+      document.getElementById('revenueChart').innerHTML = svg;
+    })();
+
+    // 4. SLA Chart (24 customer-initiated cases)
+    (function renderSLA() {
+      const buckets = [
+        { label: 'Đạt chuẩn (≤ 15p)', count: 15, pct: 62.5, color: '#2E6F40', detail: '179.ĐN (0,3p), Nguyễn Minh (0,5p), Thu Hiền (0,9p), LUXVIE (0,9p), Đông SG (1,5p), Chính Phát (1,6p), Tân Hưng Phát (1,8p), Mỹ Linh (2,2p), Tân Thịnh Phát (5,5p), Bạch Khởi (6,8p), Đông Gia (7,9p), Phương Nguyên (8,0p), Giang Quốc Bảo (8,6p), Đăng Cường Phát (9,2p), Tân Hưng Long (13,5p)' },
+        { label: 'Phản hồi chậm (> 15p)', count: 5, pct: 20.8, color: '#D97706', detail: 'Viết Vinh (19,0p), Hoàng Phát (20,0p), YCHI (67,5p - nhắc 2 lần), KSH (68,0p), Bảo Minh Phát (86,2p)' },
+        { label: 'Chưa phản hồi (đến 17h)', count: 4, pct: 16.7, color: '#B8332A', detail: 'Winchair (từ 11:31), Trung Phạm (từ 11:47), Đặt hàng LUXVIE (từ 13:48), Xuân Huy M.Bắc (từ 16:51)' }
+      ];
+      let svg = `<svg viewBox="0 0 540 165" class="w-full min-w-[440px]" xmlns="http://www.w3.org/2000/svg">`;
+      // Stacked summary bar
+      let curX = 0;
+      buckets.forEach(b => {
+        const w = (b.count / 24) * 520;
+        const tip = `<b>${b.label}: ${b.count}/24 ca (${b.pct}%)</b><br/>${b.detail}`;
+        svg += `<rect class="cursor-pointer" x="${curX}" y="10" width="${w-2}" height="28" rx="4" fill="${b.color}" onmousemove='showTip(event, ${JSON.stringify(tip)})' onmouseleave="hideTip()"/>`;
+        if (w > 60) svg += `<text x="${curX + w/2}" y="29" text-anchor="middle" font-size="12" font-weight="800" fill="#FFFFFF" pointer-events="none">${b.count} ca (${b.pct}%)</text>`;
+        curX += w;
+      });
+      // Detail bars
+      buckets.forEach((b, i) => {
+        const y = 56 + i * 35;
+        const w = (b.count / 24) * 260;
+        const tip = `<b>${b.label}</b><br/>${b.detail}`;
+        svg += `
+          <g class="cursor-pointer" onmousemove='showTip(event, ${JSON.stringify(tip)})' onmouseleave="hideTip()">
+            <circle cx="8" cy="${y+13}" r="5" fill="${b.color}"/>
+            <text x="20" y="${y+17}" font-size="12" font-weight="600" fill="currentColor">${b.label}</text>
+            <rect x="205" y="${y+3}" width="260" height="18" rx="4" fill="currentColor" fill-opacity="0.07"/>
+            <rect x="205" y="${y+3}" width="${w}" height="18" rx="4" fill="${b.color}"/>
+            <text x="${205 + w + 8}" y="${y+17}" font-size="12" font-weight="800" fill="currentColor">${b.count} ca (${b.pct}%)</text>
+          </g>`;
+      });
+      svg += `</svg>`;
+      document.getElementById('slaChart').innerHTML = svg;
+    })();
+
+    // FULL 53 DEALERS DATA
+    const dealers = [
+      { region: 'Miền Bắc', name: 'RPB - XUÂN HUY - M. Bắc', status: 'Đơn chốt / PO', msgs: 5, sla: 'Chưa reply (8p)', summary: 'Khách mới tạo nhóm 16:51, gửi ĐĐH 265861 (3,86tr không VAT) + UNC cọc 50% 1,93tr vào TK cá nhân Le Mai Huong.', detail: '16:51:26 Tham gia nhóm • 16:51:41 Gửi PDF ĐĐH 265861 (1 ghế BOSS II HB-2421A đen, tổng 3.856.000đ, giao 30/12 tại Kim Anh, HN) • 16:51:47 Gửi ảnh UNC VCB 1.928.000đ (Le Mai Huong) • 16:52:28 Nhắn cọc 50% — chưa có phản hồi từ NV.' },
+      { region: 'Miền Nam', name: 'RPB - NHẬT LIÊN PHƯƠNG - M.Nam', status: 'Đơn chốt / PO', msgs: 6, sla: 'Chủ động (10,1p)', summary: 'Gửi ĐĐH 8 ghế Sofa SB-01 & SB-08 (24,30tr), giao 242 Ngô Gia Tự, đang xin SĐT người nhận.', detail: '16:39:54 RPB gửi ảnh ĐĐH (8 sofa = 24.297.777đ có VAT, giao 18/01/2027, cọc 50%; lưu ý ô tổng SL bị ghi 1) • 16:40:52 Khách chốt địa chỉ 242 Ngô Gia Tự • 16:50:59 RPB xin thông tin người nhận & SĐT.' },
+      { region: 'Miền Nam', name: 'RPB - THU TRÚC - M. Nam', status: 'Đơn chốt / PO', msgs: 2, sla: 'Chủ động', summary: 'RPB gửi ĐĐH 3 ghế M1071-01 (4,55tr có VAT, CN 30n, giao chành 12/01/2027), chờ khách xác nhận.', detail: '15:23:23 RPB gửi ảnh ĐĐH Đại lý HKD Phạm Thị Thu Trúc (3 ghế M1071-01 PVC873 = 4.550.700đ, giao 714 Kinh Dương Vương, Q.Bình Tân) — chưa thấy khách reply.' },
+      { region: 'Miền Nam', name: 'RPB - VINH - M.Nam', status: 'Đơn chốt / PO', msgs: 3, sla: 'Chủ động', summary: 'Ca Kiệt gửi ĐĐH 1 ghế VP 1106F-D01 có gác chân (1,92tr có VAT 8%, CN 15n), khách xác nhận Ok.', detail: '10:47:03 Ca Kiệt gửi ảnh ĐĐH Nội Thất Vinh (1.920.200đ, giao 215 Ngô Gia Tự) • 11:42:08 Vinh Furniture xác nhận "Ok" • 11:55:04 Nhận thông báo VAT 10%.' },
+      { region: 'Miền Nam', name: 'RPB - YCHI - M.Nam', status: 'Đơn chốt / PO', msgs: 7, sla: 'Chậm 67,5p', summary: 'Khách nhắc 2 lần mới lên đơn ĐĐH 1 ghế M1086-01 (1,39tr có VAT 10%, giao 12/01/2027), đã chốt SX.', detail: '11:37:57 Khách hỏi sao chưa ai lên đơn • 11:46:40 Hoan nhắc • 12:45:27 RPB ok • 14:19:45 Khách nhắn "???" • 15:21:02 RPB gửi ĐĐH (1.386.407đ) • 15:39:10 Tú Phương Ychi chốt "Ok cho sản xuất giúp em".' },
+      { region: 'Miền Nam', name: 'RPB - NGUYỄN MINH - M. Nam', status: 'Đơn chốt / PO', msgs: 31, sla: 'Đạt 0,5p', summary: 'Chốt mới 2 ghế M1090-03 (chưa PO giá) • Khủng hoảng bàn cafe giao HN trễ, bị cập kênh, thiếu nút chân.', detail: '09:12 Khách giục giao bàn HN (0,5p reply) • 11:17 Hỏi M1090-03 (HCM hết LK, đặt 12-15n) • 13:29 Chốt 2 M1090-03 (TV14, TV18) • 13:47 Khách cáu chậm giao • 15:36 Gửi ảnh bàn cập kênh, chân sắt không nút nhựa, tài xế không có đồ bắt → Mr Nghĩa nhận báo NM HN xử lý.' },
+      { region: 'Chưa gắn KV', name: 'THANH NHẠN - RPB', status: 'Đơn chốt / PO', msgs: 4, sla: 'Chủ động', summary: 'Chốt giao 2 ghế & xuất hóa đơn ngày 30/12 (nhóm chưa gắn ký hiệu khu vực M. ...).', detail: '14:13:01 Tham gia nhóm • 14:13:38 Dương Tâm kiểm tra linh kiện • 14:58:18 Dương Tâm chốt mai giao 2 ghế và xuất hóa đơn cho chị.' },
+      { region: 'Miền Nam', name: 'RPB -ERGO(TỈNH) - M. Nam', status: 'Hóa đơn / UNC', msgs: 8, sla: 'Chủ động (0,2p)', summary: 'Xuất nháp & phát hành chính thức HĐ GTGT 4183 cho 374 ghế M1102 D-01 trị giá 359,04 tr.', detail: '09:57:52 RPB hỏi xuất HĐ 374 ghế theo ĐC mới • 10:14:17 Minh Thu xin xuất nháp • 11:15:35 Liên Nguyễn gửi nháp • 11:58:45 Khách duyệt • 13:08:56 Phát hành HĐ 1C26TAA_4183 = 359.040.045đ.' },
+      { region: 'Miền Nam', name: 'RPB - TÍN HẢI PHƯƠNG - M. Nam', status: 'Hóa đơn / UNC', msgs: 4, sla: 'Chủ động', summary: 'Liên Nguyễn phát hành HĐ GTGT 4177 (5 ghế M1007-1 + 5 ghế M1108-01 = 16,09 tr), khách Oke.', detail: '11:04:29 Liên Nguyễn gửi ảnh & PDF HĐ 1C26TAA_4177 (16.090.002đ có VAT 8%) • 11:17:50 Phạm Huy xác nhận "Oke" • 11:55:04 Nhận thông báo VAT 10%.' },
+      { region: 'Miền Nam', name: 'RPB - VIẾT VINH - M. Nam', status: 'Hóa đơn / UNC', msgs: 3, sla: 'Chậm 19,0p', summary: 'Gửi UNC Sacombank 5.580.299 đ thanh toán HĐ 3755 & đợt cuối HĐ 3392.', detail: '09:10:53 Viet Vinh gửi ảnh UNC Sacombank FT26363YN0HL (5.580.299đ vào Eximbank RPB) • 09:29:52 RPB cảm ơn • 11:55:04 Nhận thông báo VAT 10%.' },
+      { region: 'Miền Trung', name: 'RPB - PHƯƠNG NGUYÊN - M. Trung', status: 'Hóa đơn / UNC', msgs: 3, sla: 'Đạt 8,0p', summary: 'Khách đối chiếu số tiền thanh toán trước, kế toán Liên Nguyễn chốt khớp 6.289.001 đ.', detail: '16:34:06 Ngọc Dung Trần nhắn 6.289.001 hỏi có khớp không • 16:42:07 Liên Nguyễn xác nhận "TT trc dùm chị đúng số này em".' },
+      { region: 'Miền Tây', name: 'RPB - MỸ LINH - M. Tây', status: 'Sự cố / Chưa reply', msgs: 18, sla: 'Đạt 2,2p', summary: 'Khiếu nại nhà máy không trả pen hơi & chụp chân nhựa gửi lại bị vỡ nát; chưa chốt ngày gửi bù.', detail: '15:53 Khách hỏi sao không trả pen hơi • 15:55 Dương Tâm nghi đơn vị vận chuyển làm mất • 15:59 Khách gửi ảnh chân mới bị bể nhựa • 16:04 Lộ việc kho giao thiếu chân nhựa (chỉ có 2 chân mạ) • 16:15–16:18 Khách gửi video mở kiện & hỏi ngày mấy gửi bù — chưa chốt ngày.' },
+      { region: 'Miền Tây', name: 'RPB - TÂN HƯNG LONG - M. Tây', status: 'Sự cố / Chưa reply', msgs: 2, sla: 'Đạt 13,5p', summary: 'Khách bị thúc gắt đòi ngày nhận hàng & xuất hóa đơn sớm; hẹn sáng 30/12 họp nhà máy báo lại.', detail: '15:40:28 Đồ Gỗ Tân Hưng Long giục báo ngày nhận hàng + xuất HĐ sớm ("quá trời bị la rồi") • 15:53:55 Dương Tâm hẹn mai họp nhà máy báo lại.' },
+      { region: 'Miền Nam', name: 'RPB - HOÀNG PHÁT - M.Nam', status: 'Sự cố / Chưa reply', msgs: 9, sla: 'Chậm 20,0p', summary: 'Đơn kẹt linh kiện cuối tuần mới về (ưu tiên qua tuần); 15:53 xin xuất HĐ T12 chưa thấy trả lời.', detail: '08:29:07 Khách phàn nàn không ai trả lời • 08:49:08 RPB báo chưa có hàng • 15:47:01 Báo LK về chậm cuối tuần này • 15:53:54 Khách hỏi xuất HĐ tháng 12 — chưa thấy kế toán/NV trả lời.' },
+      { region: 'Miền Nam', name: 'RPB - ĐÔNG GIA - M.Nam', status: 'Sự cố / Chưa reply', msgs: 11, sla: 'Đạt 7,9p', summary: 'Hẹn giao 29–30/12 nhưng đang SX dở; anh Hoan chốt kịp mai 30 hoặc sáng 31/12 (khách chọn tự giao sáng 31/12).', detail: '07:52 Khách hỏi nay giao không • 14:20 Giục lại lịch • 14:48 RPB báo đang SX • 14:52 Nguyen Hoan hẹn 30 hoặc sáng 31/12 • 14:56 Khách chốt nhận sáng 31/12 tự đi giao.' },
+      { region: 'Miền Nam', name: 'RPB - Bảo Minh Phát - M.Nam', status: 'Sự cố / Chưa reply', msgs: 2, sla: 'Chậm 86,2p', summary: 'Hỏi tiến độ ghế lúc 08:56, mãi 10:22 Ca Kiệt mới báo hàng đang chuyển từ HN vào.', detail: '08:56:12 Hung Truong hỏi ghế khi nào có • 10:22:21 Ca Kiệt trả lời hàng đang chuyển HN vào, SX xong sẽ báo.' },
+      { region: 'Miền Nam', name: 'RPB - ĐÔNG SÀI GÒN - M. Nam', status: 'Sự cố / Chưa reply', msgs: 3, sla: 'Đạt 1,5p', summary: 'Hỏi ghế bảo hành có chưa, Mr Nghĩa nhận check lại vì công ty mới làm lại từ thứ Hai.', detail: '11:55:04 Nhận thông báo VAT • 11:55:32 Thanh Vân hỏi ghế bảo hành có chưa • 11:56:59 Mr Nghĩa hẹn check báo lại.' },
+      { region: 'Miền Nam', name: 'RPB - Đặt hàng LUXVIE - M. Nam', status: 'Sự cố / Chưa reply', msgs: 1, sla: 'Chưa reply (>3h)', summary: 'Phạm Thanh Liêm nhắn xuất sớm 9 cái lúc 13:48 — không có ai phản hồi suốt buổi chiều.', detail: '13:48:45 Phạm Thanh Liêm: "@... nay xuất sớm cho mình 9 cái này nha" — chưa có tin trả lời tính đến 17:00.' },
+      { region: 'Miền Nam', name: 'RPB - WINCHAIR - M. Nam', status: 'Sự cố / Chưa reply', msgs: 2, sla: 'Chưa reply (>5h)', summary: 'Khách hỏi "20c sx bao lâu anh" lúc 11:31 — chỉ có tin broadcast VAT 11:55, chưa ai trả lời.', detail: '11:31:18 Win Chair Vn hỏi tiến độ SX 20 chiếc • 11:55:04 Chỉ nhận ảnh VAT 10%, bỏ sót câu hỏi.' },
+      { region: 'Miền Nam', name: 'RPB - TRUNG PHẠM RPB - M. Nam', status: 'Sự cố / Chưa reply', msgs: 1, sla: 'Chưa reply (>5h)', summary: 'Phạm Văn Trung hỏi "này kịp cho a ko em" lúc 11:47 — chưa ai trả lời.', detail: '11:47:32 Phạm Văn Trung nhắn hỏi tiến độ kịp không — chưa có tin trả lời tính đến 17:00.' },
+      { region: 'Miền Tây', name: 'RPB - TÂN HƯNG PHÁT - M. Tây', status: 'Tư vấn / Điều vận', msgs: 48, sla: 'Đạt 1,8p', summary: 'Ca tư vấn mẫu mực (48 tin): gửi full catalogue, bảng giá +2% VAT, đổi mã hết LK, ảnh kích thước bàn họp/tủ.', detail: '11:00–11:05 Gửi 4 Catalogue & link web • 15:24–16:13 Khách gửi ảnh hỏi báo giá & sofa; Dương Tâm phản hồi 1,8p, gửi Excel bảng giá chiến lược (nhắc +2% VAT), chủ động thay thế mã hết LK bằng mã sẵn, gửi thông số bàn họp W3600 & tủ W800.' },
+      { region: 'Miền Nam', name: 'RPB - CHÍNH PHÁT - M.Nam', status: 'Tư vấn / Điều vận', msgs: 19, sla: 'Đạt 1,6p', summary: 'Hỏi 2 ghế Sitwell, phản ứng tăng giá vì chưa nhận văn bản T11; hỏi tiến độ 15:06 chưa trả lời.', detail: '14:16 Hỏi ghế tay thép mạ (Kiệt từ chối BH nếu sai chuẩn tay nhựa, báo 2,6tr chưa VAT) • 14:28 Khách gửi HĐ 3430 cũ 2,6tr đã VAT, hỏi sao không có văn bản tăng giá + nhắc đơn cũ • 15:06:54 Hỏi mất mấy ngày có — chưa reply.' },
+      { region: 'Miền Nam', name: 'RPB - BẠCH KHỞI - M.Nam', status: 'Tư vấn / Điều vận', msgs: 9, sla: 'Đạt 6,8p', summary: 'Check 2 sofa Barcelona-01, RPB báo 10–12 ngày & bảng giá ĐL; khách cần gấp 7 ngày chưa chốt.', detail: '16:15 Khách hỏi 2 sofa Barcelona-01 HCM còn không • 16:22 RPB báo 10–12 ngày • 16:27 Gửi bảng giá chưa VAT • 16:31 Khách hỏi "7 ngày giao hàng đc ko e / Khách cần" — chờ chốt.' },
+      { region: 'Miền Trung', name: 'RPB - KSH - M. Trung', status: 'Tư vấn / Điều vận', msgs: 5, sla: 'Chậm 68,0p', summary: 'Hỏi tiến độ 3 ghế M1084-02 phòng control room, Hậu reply chậm 68p báo 7 ngày SX nếu đủ NVL.', detail: '13:28:47 Ngọc Linh hỏi tiến độ 3 ghế M1084-02 • 14:36:49 Hậu reply 7 ngày nếu đủ NVL • 15:50–15:55 Xác nhận lại tiến độ 7 ngày.' },
+      { region: 'Miền Trung', name: 'RPB - THU HIỀN - M. Trung', status: 'Tư vấn / Điều vận', msgs: 11, sla: 'Đạt 0,9p', summary: 'Gửi lại file bảng giá chiến lược 2026 (ghim tin) + bộ ảnh bảng màu lưng & đệm ngồi.', detail: '08:14–08:20 Khách báo không mở được file cũ; Hậu gửi lại ngay Excel bảng giá ĐL chiến lược 2026, ghim tin và gửi đủ 4 ảnh bảng màu lưng/đệm.' },
+      { region: 'Miền Nam', name: 'RPB - 179.ĐN - M. Nam', status: 'Tư vấn / Điều vận', msgs: 10, sla: 'Đạt 0,3p', summary: 'Tư vấn giá 12 ghế chốt đầu năm 2027 áp thuế VAT 10%, gửi bảng giá chiến lược R2.', detail: '11:44 Khách hỏi giá ghế qua 2027 khi đổi thuế • 11:45 Mr Nghĩa gửi ảnh giá đã VAT 10% + file Excel R2 (11:51) • 11:54 Khách cảm ơn.' },
+      { region: 'Miền Nam', name: 'RPB - LUXVIE - M. Nam', status: 'Tư vấn / Điều vận', msgs: 12, sla: 'Đạt 0,9p', summary: 'Điều vận trơn tru: gửi ĐC nhà máy An Phước + SĐT điều vận Phương, Lalamove 1,5 tấn lấy hàng lúc 11:30.', detail: '09:50 Khách báo xe qua • 09:51 Mr Nghĩa ghim ĐC nhà máy + ĐT điều vận • 10:10 Khách gửi link Lalamove 1,5 tấn • 11:30 Gửi ảnh đã lấy hàng.' },
+      { region: 'Miền Nam', name: 'RPB - ĐĂNG CƯỜNG PHÁT - M.Nam', status: 'Tư vấn / Điều vận', msgs: 3, sla: 'Đạt 9,2p', summary: 'Khách gửi ảnh hỏi mẫu ngoài danh mục, Ca Kiệt báo không có.', detail: '15:18:35 Cường Phát gửi ảnh hỏi mẫu • 15:27:49 Ca Kiệt xác nhận mẫu này không có.' },
+      { region: 'Miền Nam', name: 'RPB - GIANG QUỐC BẢO - M.Nam', status: 'Tư vấn / Điều vận', msgs: 4, sla: 'Đạt 8,6p', summary: 'Hỏi mẫu ghế qua ảnh, RPB kiểm tra báo không phải sản phẩm RPB.', detail: '10:44:23 Khách gửi ảnh hỏi phải hàng nhà mình không • 10:52:57 RPB báo không phải.' },
+      { region: 'Miền Nam', name: 'RPB - TÂN THỊNH PHÁT - M.Nam', status: 'Tư vấn / Điều vận', msgs: 3, sla: 'Đạt 5,5p', summary: 'Gửi ảnh tìm mẫu giống, Ca Kiệt phản hồi nhanh bên mình không có.', detail: '09:50:24 Khách gửi ảnh hỏi mẫu tương tự • 09:55:53 Ca Kiệt báo không có.' },
+      { region: 'Miền Nam', name: 'RPB - ĐÔNG Á - M.Nam', status: 'Thông báo VAT 10%', msgs: 2, sla: '—', summary: 'Nhận thông báo VAT 10% lúc 11:55, khách phản hồi "Êm rồi".', detail: '11:55:04 Mr Nghĩa gửi ảnh thông báo VAT 10% • 11:56:15 Thanh Dong trả lời "Êm rồi".' },
+      { region: 'Miền Nam', name: 'RPB- DecoViet- M. Nam', status: 'Thông báo VAT 10%', msgs: 1, sla: '—', summary: 'Chỉ nhận 1 tin broadcast thông báo thay đổi VAT 10% từ 01/01/2027 (11:55).', detail: '11:55:04 Mr Nghĩa gửi ảnh thông báo VAT 10%.' },
+      { region: 'Miền Nam', name: 'RPB(The City) - LƯU AN PHÁT- M. Nam', status: 'Thông báo VAT 10%', msgs: 1, sla: '—', summary: 'Chỉ nhận 1 tin broadcast thông báo VAT 10% (11:55).', detail: '11:55:04 Mr Nghĩa gửi ảnh thông báo VAT 10%.' },
+      { region: 'Miền Nam', name: 'RPB - CHÂU LOAN - M. Nam', status: 'Thông báo VAT 10%', msgs: 1, sla: '—', summary: 'Chỉ nhận 1 tin broadcast thông báo VAT 10% (11:55).', detail: '11:55:04 Mr Nghĩa gửi ảnh thông báo VAT 10%.' },
+      { region: 'Miền Nam', name: 'RPB - HOÀ PHÁT(Việt Tinh) - M. Nam', status: 'Thông báo VAT 10%', msgs: 1, sla: '—', summary: 'Chỉ nhận 1 tin broadcast thông báo VAT 10% (11:55).', detail: '11:55:04 Mr Nghĩa gửi ảnh thông báo VAT 10%.' },
+      { region: 'Miền Nam', name: 'RPB - HÙNG ĐỨC - M. Nam', status: 'Thông báo VAT 10%', msgs: 1, sla: '—', summary: 'Chỉ nhận 1 tin broadcast thông báo VAT 10% (11:55).', detail: '11:55:04 Mr Nghĩa gửi ảnh thông báo VAT 10%.' },
+      { region: 'Miền Nam', name: 'RPB - KHANG GIA.TB-FURNITURE - M. Nam', status: 'Thông báo VAT 10%', msgs: 1, sla: '—', summary: 'Chỉ nhận 1 tin broadcast thông báo VAT 10% (11:55).', detail: '11:55:04 Mr Nghĩa gửi ảnh thông báo VAT 10%.' },
+      { region: 'Miền Nam', name: 'RPB - GIA LẠC.TP - M. Nam', status: 'Thông báo VAT 10%', msgs: 1, sla: '—', summary: 'Chỉ nhận 1 tin broadcast thông báo VAT 10% (11:55).', detail: '11:55:04 Mr Nghĩa gửi ảnh thông báo VAT 10%.' },
+      { region: 'Miền Nam', name: 'RPB - DV KHOA MINH - M. Nam', status: 'Thông báo VAT 10%', msgs: 1, sla: '—', summary: 'Chỉ nhận 1 tin broadcast thông báo VAT 10% (11:55).', detail: '11:55:04 Mr Nghĩa gửi ảnh thông báo VAT 10%.' },
+      { region: 'Miền Nam', name: 'RPB - CAO THỊNH PHÁT - M. Nam', status: 'Thông báo VAT 10%', msgs: 1, sla: '—', summary: 'Chỉ nhận 1 tin broadcast thông báo VAT 10% (11:55).', detail: '11:55:04 Mr Nghĩa gửi ảnh thông báo VAT 10%.' },
+      { region: 'Miền Nam', name: 'RPB - HOMEOFFICE - M. Nam', status: 'Thông báo VAT 10%', msgs: 1, sla: '—', summary: 'Chỉ nhận 1 tin broadcast thông báo VAT 10% (11:55).', detail: '11:55:04 Mr Nghĩa gửi ảnh thông báo VAT 10%.' },
+      { region: 'Miền Nam', name: 'RPB - ANH THUẬN PHÁT - M.Nam', status: 'Thông báo VAT 10%', msgs: 1, sla: '—', summary: 'Chỉ nhận 1 tin broadcast thông báo VAT 10% (11:55).', detail: '11:55:04 Mr Nghĩa gửi ảnh thông báo VAT 10%.' },
+      { region: 'Miền Nam', name: 'RPB - TUYẾT HÀ - M. Nam', status: 'Thông báo VAT 10%', msgs: 1, sla: '—', summary: 'Chỉ nhận 1 tin broadcast thông báo VAT 10% (11:55).', detail: '11:55:04 Mr Nghĩa gửi ảnh thông báo VAT 10%.' },
+      { region: 'Miền Nam', name: 'RPB - TCN ĐỒNG NAI - M. Nam', status: 'Thông báo VAT 10%', msgs: 1, sla: '—', summary: 'Chỉ nhận 1 tin broadcast thông báo VAT 10% (11:55).', detail: '11:55:04 Mr Nghĩa gửi ảnh thông báo VAT 10%.' },
+      { region: 'Miền Nam', name: 'RPB - TIẾN THỊNH - M. Nam', status: 'Thông báo VAT 10%', msgs: 1, sla: '—', summary: 'Chỉ nhận 1 tin broadcast thông báo VAT 10% (11:55).', detail: '11:55:04 Mr Nghĩa gửi ảnh thông báo VAT 10%.' },
+      { region: 'Miền Nam', name: 'RPB - THÔNG ĐẠT.BD - M. Nam', status: 'Thông báo VAT 10%', msgs: 1, sla: '—', summary: 'Chỉ nhận 1 tin broadcast thông báo VAT 10% (11:55).', detail: '11:55:04 Mr Nghĩa gửi ảnh thông báo VAT 10%.' },
+      { region: 'Miền Nam', name: 'RPB - VẠN TÍN.TB - M. Nam', status: 'Thông báo VAT 10%', msgs: 1, sla: '—', summary: 'Chỉ nhận 1 tin broadcast thông báo VAT 10% (11:55).', detail: '11:55:04 Mr Nghĩa gửi ảnh thông báo VAT 10%.' },
+      { region: 'Miền Nam', name: 'RPB - DUY PHÚC HOÀ PHÁT - M. Nam', status: 'Thông báo VAT 10%', msgs: 1, sla: '—', summary: 'Chỉ nhận 1 tin broadcast thông báo VAT 10% (11:55).', detail: '11:55:04 Mr Nghĩa gửi ảnh thông báo VAT 10%.' },
+      { region: 'Miền Nam', name: 'RPB - PHI TUẤN - M. Nam', status: 'Thông báo VAT 10%', msgs: 1, sla: '—', summary: 'Chỉ nhận 1 tin broadcast thông báo VAT 10% (11:55).', detail: '11:55:04 Mr Nghĩa gửi ảnh thông báo VAT 10%.' },
+      { region: 'Miền Nam', name: 'RPB - NHÀ SÀNH Decor - M. Nam', status: 'Thông báo VAT 10%', msgs: 1, sla: '—', summary: 'Chỉ nhận 1 tin broadcast thông báo VAT 10% (11:55).', detail: '11:55:04 Mr Nghĩa gửi ảnh thông báo VAT 10%.' },
+      { region: 'Miền Nam', name: 'RPB - MINH ĐỨC THẮNG - M. Nam', status: 'Thông báo VAT 10%', msgs: 1, sla: '—', summary: 'Chỉ nhận 1 tin broadcast thông báo VAT 10% (11:55).', detail: '11:55:04 Mr Nghĩa gửi ảnh thông báo VAT 10%.' },
+      { region: 'Miền Nam', name: 'RPB - LAVACO- M. Nam', status: 'Thông báo VAT 10%', msgs: 1, sla: '—', summary: 'Chỉ nhận 1 tin broadcast thông báo VAT 10% (11:55).', detail: '11:55:04 Mr Nghĩa gửi ảnh thông báo VAT 10%.' },
+      { region: 'Miền Nam', name: 'RPB - THẾ GIỚI MỘC - M. Nam', status: 'Thông báo VAT 10%', msgs: 1, sla: '—', summary: 'Chỉ nhận 1 tin broadcast thông báo VAT 10% (11:55).', detail: '11:55:04 Mr Nghĩa gửi ảnh thông báo VAT 10%.' }
+    ];
+
+    const regBadge = {
+      'Miền Nam': 'bg-[#D9581A]/15 text-[#D9581A]',
+      'Miền Tây': 'bg-[#2E6F40]/15 text-[#2E6F40]',
+      'Miền Trung': 'bg-[#B45309]/15 text-[#B45309]',
+      'Miền Bắc': 'bg-[#2563EB]/15 text-[#2563EB]',
+      'Chưa gắn KV': 'bg-[#64748B]/20 text-[var(--muted-foreground)]'
+    };
+    const stBadge = {
+      'Đơn chốt / PO': 'bg-[#FDEBD8] text-[#B84A18]',
+      'Hóa đơn / UNC': 'bg-[#DCEFE1] text-[#1F6B38]',
+      'Sự cố / Chưa reply': 'bg-[#FDE8E6] text-[#B8332A]',
+      'Tư vấn / Điều vận': 'bg-[#DBEAFE] text-[#1E40AF]',
+      'Thông báo VAT 10%': 'bg-[#E2E8F0] text-[#475569]'
+    };
+
+    const tbody = document.getElementById('dealerTbody');
+    const regSel = document.getElementById('regionFilter');
+    const stSel = document.getElementById('statusFilter');
+    const searchInp = document.getElementById('searchInput');
+    const countEl = document.getElementById('filterCount');
+
+    function renderTable() {
+      const rVal = regSel.value;
+      const sVal = stSel.value;
+      const q = searchInp.value.trim().toLowerCase();
+      const filtered = dealers.filter(d => {
+        if (rVal !== 'ALL' && d.region !== rVal) return false;
+        if (sVal !== 'ALL' && d.status !== sVal) return false;
+        if (q && !d.name.toLowerCase().includes(q) && !d.summary.toLowerCase().includes(q)) return false;
+        return true;
+      });
+      countEl.textContent = `Đang hiển thị ${filtered.length} / ${dealers.length} đại lý`;
+      tbody.innerHTML = filtered.map((d, idx) => `
+        <tr class="hover:bg-[#D9581A]/5 cursor-pointer" onclick="toggleDetail('det_${idx}')">
+          <td class="p-2.5 whitespace-nowrap"><span class="px-2 py-0.5 rounded font-bold ${regBadge[d.region]}">${d.region}</span></td>
+          <td class="p-2.5 font-semibold">${d.name}</td>
+          <td class="p-2.5 whitespace-nowrap"><span class="px-2 py-0.5 rounded-full font-bold ${stBadge[d.status]}">${d.status}</span></td>
+          <td class="p-2.5 text-center font-bold tabular-nums">${d.msgs}</td>
+          <td class="p-2.5 text-center whitespace-nowrap ${d.sla.includes('Chưa') || d.sla.includes('Chậm') ? 'text-[#B8332A] font-bold' : ''}">${d.sla}</td>
+          <td class="p-2.5">${d.summary}</td>
+          <td class="p-2.5 text-center whitespace-nowrap text-[#D9581A] font-bold">Xem ▾</td>
+        </tr>
+        <tr id="det_${idx}" class="hidden bg-[#D9581A]/5">
+          <td colspan="7" class="p-3 text-xs leading-relaxed text-[var(--foreground)] border-l-4 border-l-[#D9581A]">
+            <b>Diễn biến chi tiết:</b> ${d.detail}
+          </td>
+        </tr>
+      `).join('');
+    }
+    window.toggleDetail = function(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.toggle('hidden');
+    };
+    regSel.addEventListener('change', renderTable);
+    stSel.addEventListener('change', renderTable);
+    searchInp.addEventListener('input', renderTable);
+    renderTable();
+  </script>
+</body>
+</html>
